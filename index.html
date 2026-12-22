@@ -47,6 +47,30 @@
     }
     .kpi-label { font-size: 0.78rem; color: var(--muted); }
     .kpi-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 420px) {
+      .obj-grid { grid-template-columns: 1fr; }
+    }
+    .obj-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .obj-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    .obj-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
     .chips {
       display: flex;
       gap: 8px;
@@ -58,8 +82,8 @@
       background: var(--card-2);
       color: var(--text);
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.86rem;
+      padding: 7px 14px;
+      font-size: 0.88rem;
       cursor: pointer;
     }
     .chip.active {
@@ -70,7 +94,7 @@
     .profile-box {
       border-left: 4px solid var(--accent);
       padding-left: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .profile-box.pos { border-left-color: var(--ok); }
     .profile-box.neg { border-left-color: var(--bad); }
@@ -102,6 +126,7 @@
       align-items: center;
       gap: 8px;
       font-size: 0.88rem;
+      flex-wrap: wrap;
     }
     .emotion-pill {
       font-size: 0.75rem;
@@ -115,9 +140,9 @@
     .emo-mix { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
     .impact-line {
       margin-top: 6px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: #cbd5e1;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .row-item {
       display: flex;
@@ -139,112 +164,85 @@
     }
     .ok { color: var(--ok); font-weight: 600; }
     .warn { color: var(--warn); font-weight: 600; }
-    .bad { color: var(--bad); font-weight: 600; }
-    button {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    textarea {
-      width: 100%;
-      min-height: 120px;
-      margin-top: 10px;
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-    }
-    details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <h1>Telesales & Duygu Etkisi</h1>
-  <p class="sub">Kişiye tıklayın; tüm görüşmelerini ve duygunun sonuca etkisini görün</p>
+  <p class="sub">Prototip • 4 temsilci × 10 örnek görüşme • Kişiye tıklayıp detayını inceleyin</p>
 
   <div class="kpis">
     <div class="card" style="margin-bottom:0;"><div class="kpi-label">Toplam Çağrı</div><div class="kpi-val" id="kpiCalls">-</div></div>
-    <div class="card" style="margin-bottom:0;"><div class="kpi-label">Dönüşüm Oranı</div><div class="kpi-val" id="kpiConv">-</div></div>
+    <div class="card" style="margin-bottom:0;"><div class="kpi-label">Genel Dönüşüm</div><div class="kpi-val" id="kpiConv">-</div></div>
   </div>
 
   <div class="card">
-    <div class="kpi-label">Kişi Seç (Tıkla)</div>
+    <div class="kpi-label">İtiraz Özeti — Duygu & Dönüşüm</div>
+    <div class="obj-grid" id="objectionSummary"></div>
+  </div>
+
+  <div class="card">
+    <div class="kpi-label">Temsilci Seç</div>
     <div class="chips" id="repChips"></div>
-    <div id="personPanel" class="profile-box mix">
-      <div class="sub" style="margin:0;">Bir kişiye tıklayın.</div>
-    </div>
+    <div id="personPanel" class="profile-box mix"></div>
   </div>
 
   <div class="card">
-    <div class="kpi-label">Tüm Görüşmeler (Satıra Tıklayınca Kişi Açılır)</div>
+    <div class="kpi-label">Tüm Görüşmeler (Tıklayınca O Kişi Açılır)</div>
     <div id="list"></div>
   </div>
 
-  <details class="card">
-    <summary>Örnek JSON Verisini Düzenle / Yapıştır</summary>
-    <textarea id="jsonInput"></textarea>
-    <div style="margin-top:8px;">
-      <button class="primary" id="applyJson" type="button">Veriyi Uygula</button>
-    </div>
-  </details>
-
   <script>
     const SAMPLE_DATA = [
-      {
-        id: 1, rep: "Ayşe", date: "18 Ara", objection: "Komisyon / Maliyet", durationSec: 240, converted: true,
-        emotion: "Güven Veren", emotionScore: 72,
-        note: "Müşteri oran sorarken ses tonu sakinleşti; net karşılaştırma satışa döndü."
-      },
-      {
-        id: 2, rep: "Ayşe", date: "19 Ara", objection: "Mevcut Banka / POS", durationSec: 195, converted: false,
-        emotion: "Savunmacı", emotionScore: -38,
-        note: "Banka değişikliği gündeme gelince aceleci kapanış yapıldı, müşteri geri çekildi."
-      },
-      {
-        id: 3, rep: "Mert", date: "18 Ara", objection: "Ertesi Gün Ödeme", durationSec: 280, converted: true,
-        emotion: "Empatik", emotionScore: 64,
-        note: "Nakit akışı kaygısı onaylanınca itiraz yumuşadı ve onay alındı."
-      },
-      {
-        id: 4, rep: "Mert", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false,
-        emotion: "Gergin", emotionScore: -55,
-        note: "İndirim talebinde gerilim yükseldi; görüşme erken kesildi."
-      },
-      {
-        id: 5, rep: "Zeynep", date: "19 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true,
-        emotion: "Sakin & Kararlı", emotionScore: 81,
-        note: "Operasyonel riskleri adım adım açması güven yarattı, satış kapandı."
-      },
-      {
-        id: 6, rep: "Zeynep", date: "21 Ara", objection: "Mevcut Banka / POS", durationSec: 210, converted: true,
-        emotion: "Meraklı", emotionScore: 46,
-        note: "Müşterinin mevcut düzenini yargılamadan dinlemesi dönüşümü getirdi."
-      },
-      {
-        id: 7, rep: "Can", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 130, converted: false,
-        emotion: "Sabırsız", emotionScore: -66,
-        note: "Fiyat baskısı altında savunmaya geçti; görüşme takip aşamasında kaldı."
-      },
-      {
-        id: 8, rep: "Can", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false,
-        emotion: "Çekingen", emotionScore: -24,
-        note: "Taahhüt vermekten kaçındı; duygu düşük kaldığı için kapanış gelmedi."
-      }
+      // AYŞE (10 görüşme)
+      { id: 1, rep: "Ayşe", date: "02 Ara", objection: "Komisyon / Maliyet", durationSec: 245, converted: true, emotion: "Güven Veren", emotionScore: 72, note: "Oran sorusunda sakin kalması müşteri direncini kırdı." },
+      { id: 2, rep: "Ayşe", date: "04 Ara", objection: "Mevcut Banka / POS", durationSec: 190, converted: false, emotion: "Savunmacı", emotionScore: -35, note: "Banka sadakati gündeme gelince aceleci kapanış satışa engel oldu." },
+      { id: 3, rep: "Ayşe", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 270, converted: true, emotion: "Empatik", emotionScore: 64, note: "Nakit akışı kaygısını onaylaması kapanışı hızlandırdı." },
+      { id: 4, rep: "Ayşe", date: "07 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 78, note: "Kurulum adımlarını net anlatması tereddüdü sildi." },
+      { id: 5, rep: "Ayşe", date: "09 Ara", objection: "Komisyon / Maliyet", durationSec: 155, converted: false, emotion: "Gergin", emotionScore: -48, note: "Pazarlıkta ses tonu sertleşince müşteri geri adım attı." },
+      { id: 6, rep: "Ayşe", date: "11 Ara", objection: "Mevcut Banka / POS", durationSec: 230, converted: true, emotion: "Meraklı", emotionScore: 52, note: "Mevcut sistemi dinlemesi güven köprüsü kurdu." },
+      { id: 7, rep: "Ayşe", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -18, note: "Düşük enerjiyle verilen yanıt takip aşamasında kaldı." },
+      { id: 8, rep: "Ayşe", date: "15 Ara", objection: "Geçiş Güveni", durationSec: 295, converted: true, emotion: "İkna Edici", emotionScore: 70, note: "Referans örneği duyguyu olumluya çevirdi." },
+      { id: 9, rep: "Ayşe", date: "18 Ara", objection: "Komisyon / Maliyet", durationSec: 260, converted: true, emotion: "Güven Veren", emotionScore: 68, note: "Net maliyet hesabı itirazı ortadan kaldırdı." },
+      { id: 10, rep: "Ayşe", date: "20 Ara", objection: "Mevcut Banka / POS", durationSec: 145, converted: false, emotion: "Sabırsız", emotionScore: -54, note: "Söz kesilmesi görüşmeyi erken bitirdi." },
+
+      // MERT (10 görüşme)
+      { id: 11, rep: "Mert", date: "03 Ara", objection: "Ertesi Gün Ödeme", durationSec: 280, converted: true, emotion: "Empatik", emotionScore: 65, note: "Tahsilat rahatlığını öne çıkarması satış getirdi." },
+      { id: 12, rep: "Mert", date: "04 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Gergin", emotionScore: -58, note: "İndirim reddi sırasında gerilim yükseldi." },
+      { id: 13, rep: "Mert", date: "06 Ara", objection: "Geçiş Güveni", durationSec: 220, converted: false, emotion: "Dalgalı", emotionScore: -12, note: "Orta kısımda güven oluşsa da kapanışta tereddüt kaldı." },
+      { id: 14, rep: "Mert", date: "08 Ara", objection: "Mevcut Banka / POS", durationSec: 265, converted: true, emotion: "Sakin & Kararlı", emotionScore: 59, note: "Kıyas tablosu müşterinin endişesini yatıştırdı." },
+      { id: 15, rep: "Mert", date: "10 Ara", objection: "Komisyon / Maliyet", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -62, note: "Fiyat baskısına sert karşılık dönüşümü bozdu." },
+      { id: 16, rep: "Mert", date: "12 Ara", objection: "Ertesi Gün Ödeme", durationSec: 250, converted: true, emotion: "Güven Veren", emotionScore: 55, note: "Olumlu kapanış sorusu onay aldı." },
+      { id: 17, rep: "Mert", date: "14 Ara", objection: "Geçiş Güveni", durationSec: 185, converted: false, emotion: "Çekingen", emotionScore: -28, note: "Taahhüt istemekten kaçınması takibe düşürdü." },
+      { id: 18, rep: "Mert", date: "16 Ara", objection: "Komisyon / Maliyet", durationSec: 215, converted: false, emotion: "Savunmacı", emotionScore: -40, note: "Savunmacı ton itirazı büyüttü." },
+      { id: 19, rep: "Mert", date: "19 Ara", objection: "Mevcut Banka / POS", durationSec: 290, converted: true, emotion: "Meraklı", emotionScore: 48, note: "İhtiyaç soruları duyguyu yumuşattı." },
+      { id: 20, rep: "Mert", date: "21 Ara", objection: "Ertesi Gün Ödeme", durationSec: 170, converted: false, emotion: "Gergin", emotionScore: -45, note: "Süre baskısı kapanışı engelledi." },
+
+      // ZEYNEP (10 görüşme)
+      { id: 21, rep: "Zeynep", date: "02 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 84, note: "Adım adım güven inşası doğrudan satışa döndü." },
+      { id: 22, rep: "Zeynep", date: "05 Ara", objection: "Mevcut Banka / POS", durationSec: 240, converted: true, emotion: "Meraklı", emotionScore: 61, note: "Müşteriyi bölmeden dinlemesi onay getirdi." },
+      { id: 23, rep: "Zeynep", date: "06 Ara", objection: "Komisyon / Maliyet", durationSec: 275, converted: true, emotion: "Güven Veren", emotionScore: 76, note: "Şeffaf anlatım fiyat itirazını eritti." },
+      { id: 24, rep: "Zeynep", date: "08 Ara", objection: "Ertesi Gün Ödeme", durationSec: 290, converted: true, emotion: "Empatik", emotionScore: 79, note: "Sıcak ton müşteriyle uyum yakaladı." },
+      { id: 25, rep: "Zeynep", date: "10 Ara", objection: "Geçiş Güveni", durationSec: 205, converted: false, emotion: "Çekingen", emotionScore: -15, note: "Karar verici telefonda değildi; duygu nötr kaldı." },
+      { id: 26, rep: "Zeynep", date: "12 Ara", objection: "Mevcut Banka / POS", durationSec: 260, converted: true, emotion: "İkna Edici", emotionScore: 71, note: "Somut örnek güveni pekiştirdi." },
+      { id: 27, rep: "Zeynep", date: "15 Ara", objection: "Komisyon / Maliyet", durationSec: 235, converted: true, emotion: "Sakin & Kararlı", emotionScore: 67, note: "Paniklemeden verdiği yanıt kapanışı sağladı." },
+      { id: 28, rep: "Zeynep", date: "17 Ara", objection: "Ertesi Gün Ödeme", durationSec: 180, converted: false, emotion: "Dalgalı", emotionScore: 8, note: "İlgili başlasa da bütçe onayı gecikti." },
+      { id: 29, rep: "Zeynep", date: "19 Ara", objection: "Geçiş Güveni", durationSec: 300, converted: true, emotion: "Güven Veren", emotionScore: 82, note: "Yüksek güven tonu satışla sonuçlandı." },
+      { id: 30, rep: "Zeynep", date: "22 Ara", objection: "Mevcut Banka / POS", durationSec: 250, converted: true, emotion: "Empatik", emotionScore: 74, note: "İtirazı normalleştirmesi kapanışı getirdi." },
+
+      // CAN (10 görüşme)
+      { id: 31, rep: "Can", date: "03 Ara", objection: "Komisyon / Maliyet", durationSec: 130, converted: false, emotion: "Sabırsız", emotionScore: -66, note: "Fiyat tepkisinde acele etmesi satışı kaçırdı." },
+      { id: 32, rep: "Can", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -24, note: "Zayıf kapanış çağrıyı takipte bıraktı." },
+      { id: 33, rep: "Can", date: "07 Ara", objection: "Mevcut Banka / POS", durationSec: 165, converted: false, emotion: "Savunmacı", emotionScore: -44, note: "Mevcut bankayı küçümsemesi tepki çekti." },
+      { id: 34, rep: "Can", date: "09 Ara", objection: "Geçiş Güveni", durationSec: 225, converted: true, emotion: "Meraklı", emotionScore: 44, note: "Sorularla ilerlediği nadir görüşmede satış geldi." },
+      { id: 35, rep: "Can", date: "11 Ara", objection: "Komisyon / Maliyet", durationSec: 150, converted: false, emotion: "Gergin", emotionScore: -59, note: "Gerilim yükselince müşteri görüşmeyi kısalttı." },
+      { id: 36, rep: "Can", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 195, converted: false, emotion: "Dalgalı", emotionScore: -16, note: "İlk dakikalardaki soğukluk kapanışa yansıdı." },
+      { id: 37, rep: "Can", date: "16 Ara", objection: "Mevcut Banka / POS", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -52, note: "Alternatif sunmadan kapatması sonucu düşürdü." },
+      { id: 38, rep: "Can", date: "18 Ara", objection: "Geçiş Güveni", durationSec: 240, converted: true, emotion: "Güven Veren", emotionScore: 53, note: "Duygu toparlanınca onay alındı." },
+      { id: 39, rep: "Can", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Savunmacı", emotionScore: -47, note: "İtirazı kişisel algılaması kapanışı engelledi." },
+      { id: 40, rep: "Can", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 155, converted: false, emotion: "Çekingen", emotionScore: -30, note: "Düşük duygu seviyesi takipte kaldı." }
     ];
 
-    let records = [...SAMPLE_DATA];
-    let selectedRep = records[0]?.rep || null;
+    let selectedRep = "Ayşe";
 
     function emotionClass(score) {
       if (score >= 30) return "emo-pos";
@@ -258,40 +256,59 @@
       return "mix";
     }
 
+    function renderObjectionSummary() {
+      const grouped = {};
+      SAMPLE_DATA.forEach(r => {
+        if (!grouped[r.objection]) {
+          grouped[r.objection] = { count: 0, conv: 0, sumScore: 0 };
+        }
+        grouped[r.objection].count += 1;
+        if (r.converted) grouped[r.objection].conv += 1;
+        grouped[r.objection].sumScore += r.emotionScore;
+      });
+
+      const items = Object.entries(grouped)
+        .map(([name, g]) => ({
+          name,
+          count: g.count,
+          avgScore: Math.round(g.sumScore / g.count),
+          convRate: Math.round((g.conv / g.count) * 100)
+        }))
+        .sort((a, b) => b.convRate - a.convRate);
+
+      document.getElementById("objectionSummary").innerHTML = items.map(it => `
+        <div class="obj-box">
+          <div class="obj-title">${it.name}</div>
+          <div class="obj-metrics">
+            <span class="emotion-pill ${emotionClass(it.avgScore)}">Ort. Duygu: ${it.avgScore > 0 ? "+" : ""}${it.avgScore}</span>
+            <span class="${it.convRate >= 50 ? "ok" : "warn"}">Dönüşüm: ${it.convRate}% (${it.count})</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function buildImpactNarrative(rep, calls) {
-      const avg = calls.reduce((s, c) => s + Number(c.emotionScore || 0), 0) / calls.length;
+      const avg = calls.reduce((s, c) => s + c.emotionScore, 0) / calls.length;
       const convCalls = calls.filter(c => c.converted);
       const nonConvCalls = calls.filter(c => !c.converted);
-      const avgConv = convCalls.length
-        ? convCalls.reduce((s, c) => s + Number(c.emotionScore || 0), 0) / convCalls.length
-        : null;
-      const avgNonConv = nonConvCalls.length
-        ? nonConvCalls.reduce((s, c) => s + Number(c.emotionScore || 0), 0) / nonConvCalls.length
-        : null;
+      const avgConv = convCalls.length ? convCalls.reduce((s, c) => s + c.emotionScore, 0) / convCalls.length : null;
+      const avgNonConv = nonConvCalls.length ? nonConvCalls.reduce((s, c) => s + c.emotionScore, 0) / nonConvCalls.length : null;
 
-      let deltaText = "Duygu farkı ölçmek için iki farklı sonuçlu çağrı gerekiyor.";
+      const tone = avg >= 30 ? "güven üreten" : avg <= -25 ? "gerilim/savunma ağırlıklı" : "dalgalı";
+      let diffText = "";
       if (avgConv !== null && avgNonConv !== null) {
         const diff = Math.round(avgConv - avgNonConv);
-        deltaText = diff >= 0
-          ? `Satışa dönen çağrılarda duygu skoru takibe kalanlara göre +${diff} puan daha yüksek.`
-          : `Duygu skoru yüksek olsa da kapanışta ${Math.abs(diff)} puanlık ters sapma var; kapanış tekniği kontrol edilmeli.`;
-      } else if (convCalls.length === calls.length) {
-        deltaText = "Tüm görüşmelerde pozitif duygu ivmesi kapanışı desteklemiş.";
-      } else {
-        deltaText = "Düşük veya gergin duygu tonu kapanışı baskılamış; takip araması duygu onarımıyla başlamalı.";
+        diffText = diff >= 0
+          ? `Satışa dönen çağrılarda duygu skoru takibe kalanlara göre +${diff} puan daha yüksek; duygu kapanışı doğrudan desteklemiş.`
+          : `Satış olan çağrılarda duygu farkı ${diff} puan geride; kapanış tekniği ayrıca incelenmeli.`;
       }
-
-      const tone = avg >= 30 ? "yapıcı ve güven üreten" : avg <= -25 ? "gerilim/savunma ağırlıklı" : "dalgalı";
-      return `${rep} genel olarak ${tone} bir duygu çizgisinde (${Math.round(avg)}/100). ${deltaText}`;
+      return `${rep} 10 görüşmede ${tone} bir duygu çizgisinde (${Math.round(avg)}/100). ${diffText}`;
     }
 
     function renderChips() {
-      const reps = [...new Set(records.map(r => r.rep))];
-      if (!reps.includes(selectedRep)) selectedRep = reps[0] || null;
+      const reps = [...new Set(SAMPLE_DATA.map(r => r.rep))];
       document.getElementById("repChips").innerHTML = reps.map(rep => `
-        <button type="button" class="chip ${rep === selectedRep ? "active" : ""}" data-rep="${rep}">
-          ${rep}
-        </button>
+        <button type="button" class="chip ${rep === selectedRep ? "active" : ""}" data-rep="${rep}">${rep}</button>
       `).join("");
 
       document.querySelectorAll(".chip").forEach(btn => {
@@ -303,26 +320,17 @@
     }
 
     function renderPersonPanel() {
-      const panel = document.getElementById("personPanel");
-      if (!selectedRep) {
-        panel.innerHTML = '<div class="sub">Kayıt bulunamadı.</div>';
-        return;
-      }
-
-      const calls = records.filter(r => r.rep === selectedRep);
+      const calls = SAMPLE_DATA.filter(r => r.rep === selectedRep);
       const convCount = calls.filter(r => r.converted).length;
-      const convRate = calls.length ? Math.round((convCount / calls.length) * 100) : 0;
-      const avgEmo = calls.length
-        ? Math.round(calls.reduce((s, r) => s + Number(r.emotionScore || 0), 0) / calls.length)
-        : 0;
-      const avgDur = calls.length
-        ? Math.round(calls.reduce((s, r) => s + Number(r.durationSec || 0), 0) / calls.length)
-        : 0;
+      const convRate = Math.round((convCount / calls.length) * 100);
+      const avgEmo = Math.round(calls.reduce((s, r) => s + r.emotionScore, 0) / calls.length);
+      const avgDur = Math.round(calls.reduce((s, r) => s + r.durationSec, 0) / calls.length);
 
+      const panel = document.getElementById("personPanel");
       panel.className = `profile-box ${boxClass(avgEmo)}`;
       panel.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong style="font-size:1.05rem;">${selectedRep} — Görüşme Özeti</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:1.05rem;">${selectedRep} — 10 Görüşme Özeti</strong>
           <span class="emotion-pill ${emotionClass(avgEmo)}">Ort. Duygu: ${avgEmo > 0 ? "+" : ""}${avgEmo}</span>
         </div>
         <p class="impact-line">${buildImpactNarrative(selectedRep, calls)}</p>
@@ -331,15 +339,15 @@
           <div class="mini"><div class="k">Dönüşüm</div><div class="v">${convRate}%</div></div>
           <div class="mini"><div class="k">Ort. Süre</div><div class="v">${avgDur} sn</div></div>
         </div>
-        ${calls.map(c => `
+        ${calls.map((c, idx) => `
           <div class="call-card">
             <div class="call-top">
-              <div><strong>${c.date}</strong> · <span class="tag">${c.objection}</span></div>
+              <div><strong>#${idx + 1} · ${c.date}</strong> · <span class="tag">${c.objection}</span></div>
               <span class="emotion-pill ${emotionClass(c.emotionScore)}">${c.emotion} (${c.emotionScore > 0 ? "+" : ""}${c.emotionScore})</span>
             </div>
-            <div class="impact-line">${c.note || "Duygu etkisi notu eklenmemiş."}</div>
+            <div class="impact-line">${c.note}</div>
             <div class="sub" style="margin:6px 0 0;">
-              Sonuç: <span class="${c.converted ? "ok" : "warn"}">${c.converted ? "Satış Kapandı" : "Takip"}</span> · ${c.durationSec} sn
+              Etki: <span class="${c.converted ? "ok" : "warn"}">${c.converted ? "Satış Kapandı" : "Takip"}</span> · ${c.durationSec} sn
             </div>
           </div>
         `).join("")}
@@ -347,19 +355,20 @@
     }
 
     function render() {
-      const total = records.length;
-      const conv = records.filter(r => r.converted).length;
+      const total = SAMPLE_DATA.length;
+      const conv = SAMPLE_DATA.filter(r => r.converted).length;
       document.getElementById("kpiCalls").textContent = total;
-      document.getElementById("kpiConv").textContent = total ? `${Math.round((conv / total) * 100)}%` : "0%";
+      document.getElementById("kpiConv").textContent = `${Math.round((conv / total) * 100)}%`;
 
+      renderObjectionSummary();
       renderChips();
       renderPersonPanel();
 
-      document.getElementById("list").innerHTML = records.map(r => `
+      document.getElementById("list").innerHTML = SAMPLE_DATA.map(r => `
         <div class="row-item" data-rep="${r.rep}">
           <div>
             <div><strong>${r.rep}</strong> · <span class="tag">${r.objection}</span></div>
-            <div class="sub" style="margin:2px 0 0;">${r.date} · Duygu: ${r.emotion} (${r.emotionScore > 0 ? "+" : ""}${r.emotionScore})</div>
+            <div class="sub" style="margin:2px 0 0;">${r.date} · ${r.emotion} (${r.emotionScore > 0 ? "+" : ""}${r.emotionScore})</div>
           </div>
           <span class="${r.converted ? "ok" : "warn"}">${r.converted ? "Satış" : "Takip"}</span>
         </div>
@@ -373,21 +382,6 @@
         });
       });
     }
-
-    const jsonInput = document.getElementById("jsonInput");
-    jsonInput.value = JSON.stringify(records, null, 2);
-
-    document.getElementById("applyJson").addEventListener("click", () => {
-      try {
-        const parsed = JSON.parse(jsonInput.value);
-        if (!Array.isArray(parsed)) throw new Error("Dizi olmalı");
-        records = parsed;
-        selectedRep = records[0]?.rep || null;
-        render();
-      } catch {
-        alert("Geçerli bir JSON dizisi girin.");
-      }
-    });
 
     render();
 
