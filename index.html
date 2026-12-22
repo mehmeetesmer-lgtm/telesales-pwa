@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Satış PWA" />
-  <title>Telesales Veri Analizi</title>
+  <meta name="apple-mobile-web-app-title" content="POS Satış PWA" />
+  <title>KOBİ POS Satış & Duygu Analizi</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -119,6 +119,15 @@
       border-radius: 12px;
       padding: 10px 12px;
       margin-top: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .call-card:hover { border-color: #64748b; }
+    .call-card.selected {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45), 0 8px 20px rgba(2, 6, 23, 0.45);
+      transform: scale(1.01);
     }
     .call-top {
       display: flex;
@@ -129,7 +138,7 @@
       flex-wrap: wrap;
     }
     .emotion-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
@@ -149,11 +158,35 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 11px 12px;
+      margin: 6px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
       cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .row-item:last-child { border-bottom: none; }
+    .row-item:hover { border-color: #64748b; }
+    .row-item.selected {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45), 0 8px 20px rgba(2, 6, 23, 0.45);
+      transform: scale(1.01);
+    }
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .selected-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
     .tag {
       font-size: 0.74rem;
       padding: 2px 8px;
@@ -164,19 +197,107 @@
     }
     .ok { color: var(--ok); font-weight: 600; }
     .warn { color: var(--warn); font-weight: 600; }
+
+    /* Sade Detay Penceresi */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 1px solid #475569;
+      border-radius: 20px 20px 16px 16px;
+      padding: 16px 16px calc(env(safe-area-inset-bottom) + 18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .rep-quote-box {
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 12px;
+    }
+    .rep-quote-label {
+      font-size: 0.74rem;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .rep-quote-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    .rep-analysis-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border-left: 3px solid var(--ok);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .rep-analysis-box.neg-analysis { border-left-color: var(--bad); }
+    .rep-analysis-box.mix-analysis { border-left-color: var(--warn); }
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <h1>Telesales & Duygu Etkisi</h1>
-  <p class="sub">Prototip • 4 temsilci × 10 örnek görüşme • Kişiye tıklayıp detayını inceleyin</p>
+  <h1>KOBİ POS Satış & Duygu Etkisi</h1>
+  <p class="sub">Sabit oran • Ertesi gün ödeme • 4 temsilci × 10 KOBİ POS görüşmesi</p>
 
   <div class="kpis">
     <div class="card" style="margin-bottom:0;"><div class="kpi-label">Toplam Çağrı</div><div class="kpi-val" id="kpiCalls">-</div></div>
-    <div class="card" style="margin-bottom:0;"><div class="kpi-label">Genel Dönüşüm</div><div class="kpi-val" id="kpiConv">-</div></div>
+    <div class="card" style="margin-bottom:0;"><div class="kpi-label">POS Dönüşüm</div><div class="kpi-val" id="kpiConv">-</div></div>
   </div>
 
   <div class="card">
-    <div class="kpi-label">İtiraz Özeti — Duygu & Dönüşüm</div>
+    <div class="kpi-label">POS İtiraz Özeti — Duygu & Dönüşüm</div>
     <div class="obj-grid" id="objectionSummary"></div>
   </div>
 
@@ -187,62 +308,110 @@
   </div>
 
   <div class="card">
-    <div class="kpi-label">Tüm Görüşmeler (Tıklayınca O Kişi Açılır)</div>
+    <div class="kpi-label">Tüm POS Görüşmeleri (Tıklayınca Satır Vurgulanır ve Pencere Açılır)</div>
     <div id="list"></div>
+  </div>
+
+  <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="modalTitle" style="font-size:1.05rem;font-weight:700;">Görüşme Detayı</div>
+          <div id="modalSub" class="sub" style="margin:2px 0 0;"></div>
+        </div>
+        <button type="button" class="close-btn" id="closeModal">Kapat</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-foot">
+        <span id="modalStatus" style="font-size:0.88rem;"></span>
+        <button type="button" class="btn-ghost" id="closeModalBottom">Tamam</button>
+      </div>
+    </div>
   </div>
 
   <script>
     const SAMPLE_DATA = [
-      // AYŞE (10 görüşme)
-      { id: 1, rep: "Ayşe", date: "02 Ara", objection: "Komisyon / Maliyet", durationSec: 245, converted: true, emotion: "Güven Veren", emotionScore: 72, note: "Oran sorusunda sakin kalması müşteri direncini kırdı." },
-      { id: 2, rep: "Ayşe", date: "04 Ara", objection: "Mevcut Banka / POS", durationSec: 190, converted: false, emotion: "Savunmacı", emotionScore: -35, note: "Banka sadakati gündeme gelince aceleci kapanış satışa engel oldu." },
-      { id: 3, rep: "Ayşe", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 270, converted: true, emotion: "Empatik", emotionScore: 64, note: "Nakit akışı kaygısını onaylaması kapanışı hızlandırdı." },
-      { id: 4, rep: "Ayşe", date: "07 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 78, note: "Kurulum adımlarını net anlatması tereddüdü sildi." },
-      { id: 5, rep: "Ayşe", date: "09 Ara", objection: "Komisyon / Maliyet", durationSec: 155, converted: false, emotion: "Gergin", emotionScore: -48, note: "Pazarlıkta ses tonu sertleşince müşteri geri adım attı." },
-      { id: 6, rep: "Ayşe", date: "11 Ara", objection: "Mevcut Banka / POS", durationSec: 230, converted: true, emotion: "Meraklı", emotionScore: 52, note: "Mevcut sistemi dinlemesi güven köprüsü kurdu." },
-      { id: 7, rep: "Ayşe", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -18, note: "Düşük enerjiyle verilen yanıt takip aşamasında kaldı." },
-      { id: 8, rep: "Ayşe", date: "15 Ara", objection: "Geçiş Güveni", durationSec: 295, converted: true, emotion: "İkna Edici", emotionScore: 70, note: "Referans örneği duyguyu olumluya çevirdi." },
-      { id: 9, rep: "Ayşe", date: "18 Ara", objection: "Komisyon / Maliyet", durationSec: 260, converted: true, emotion: "Güven Veren", emotionScore: 68, note: "Net maliyet hesabı itirazı ortadan kaldırdı." },
-      { id: 10, rep: "Ayşe", date: "20 Ara", objection: "Mevcut Banka / POS", durationSec: 145, converted: false, emotion: "Sabırsız", emotionScore: -54, note: "Söz kesilmesi görüşmeyi erken bitirdi." },
+      // AYŞE (10 KOBİ POS görüşmesi)
+      {
+        id: 1, rep: "Ayşe", biz: "Mahalle Kasabı", date: "02 Ara", objection: "Komisyon / Maliyet", durationSec: 245, converted: true, emotion: "Güven Veren", emotionScore: 72,
+        note: "Sabit oran ve ertesi gün ödeme netliği kasabın itirazını kırdı.",
+        repQuote: "Kasapta tek sabit oranla çalışıyoruz; kredi kartı taksitinde sürpriz kesinti yok ve bugünkü satışın parası yarın hesabınızda.",
+        repAnalysis: "Kasabın en çok çekindiği değişken maliyeti sabit oranla kapatıp ertesi gün nakit dönüşünü netleştirdiği için satış kapandı."
+      },
+      {
+        id: 2, rep: "Ayşe", biz: "Eczane", date: "04 Ara", objection: "Mevcut Banka / POS", durationSec: 190, converted: false, emotion: "Savunmacı", emotionScore: -35,
+        note: "Eczanenin banka alışkanlığına sabit oran/ertesi gün avantajı tam bağlanamadı.",
+        repQuote: "Eczanede sabit oranımız ve ertesi gün ödememiz var ama bugün karar vermezseniz cihaz sırası bir sonraki haftaya kalabilir.",
+        repAnalysis: "Sabit oran ve ertesi gün bilgisi doğruydu; ancak eczacının SGK/kurum düzenine oturtulmadan tarih baskısı yapılması direnç yarattı."
+      },
+      { id: 3, rep: "Ayşe", biz: "Fırın & Cafe", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 270, converted: true, emotion: "Empatik", emotionScore: 64, note: "Sabah un ve maya ödemesiyle ertesi gün yatışı eşleşti." },
+      { id: 4, rep: "Ayşe", biz: "Kuru Temizleme", date: "07 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 78, note: "Paralel kurulum ve sabit oran güvencesi tereddüdü sildi." },
+      { id: 5, rep: "Ayşe", biz: "Nalbur", date: "09 Ara", objection: "Komisyon / Maliyet", durationSec: 155, converted: false, emotion: "Gergin", emotionScore: -48, note: "Sabit oran kuralı açıklanırken pazarlık tonu sertleşti." },
+      { id: 6, rep: "Ayşe", biz: "Optik Mağazası", date: "11 Ara", objection: "Mevcut Banka / POS", durationSec: 230, converted: true, emotion: "Meraklı", emotionScore: 52, note: "Çerçeve/cam tahsilatında sabit oran ve 1 gün valör ilgi çekti." },
+      { id: 7, rep: "Ayşe", biz: "Çiçekçi", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -18, note: "Özel gün yoğunluğunda ertesi gün ödeme netliği zayıf kaldı." },
+      { id: 8, rep: "Ayşe", biz: "Oto Yedek Parça", date: "15 Ara", objection: "Geçiş Güveni", durationSec: 295, converted: true, emotion: "İkna Edici", emotionScore: 70, note: "Sanayi esnafı referansı ve sabit oran güven verdi." },
+      { id: 9, rep: "Ayşe", biz: "Kırtasiye", date: "18 Ara", objection: "Komisyon / Maliyet", durationSec: 260, converted: true, emotion: "Güven Veren", emotionScore: 68, note: "Okul dönemi cirosunda sabit oran avantajı onaylandı." },
+      { id: 10, rep: "Ayşe", biz: "Pastane", date: "20 Ara", objection: "Mevcut Banka / POS", durationSec: 145, converted: false, emotion: "Sabırsız", emotionScore: -54, note: "Söz kesilmesi görüşmeyi erken bitirdi." },
 
-      // MERT (10 görüşme)
-      { id: 11, rep: "Mert", date: "03 Ara", objection: "Ertesi Gün Ödeme", durationSec: 280, converted: true, emotion: "Empatik", emotionScore: 65, note: "Tahsilat rahatlığını öne çıkarması satış getirdi." },
-      { id: 12, rep: "Mert", date: "04 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Gergin", emotionScore: -58, note: "İndirim reddi sırasında gerilim yükseldi." },
-      { id: 13, rep: "Mert", date: "06 Ara", objection: "Geçiş Güveni", durationSec: 220, converted: false, emotion: "Dalgalı", emotionScore: -12, note: "Orta kısımda güven oluşsa da kapanışta tereddüt kaldı." },
-      { id: 14, rep: "Mert", date: "08 Ara", objection: "Mevcut Banka / POS", durationSec: 265, converted: true, emotion: "Sakin & Kararlı", emotionScore: 59, note: "Kıyas tablosu müşterinin endişesini yatıştırdı." },
-      { id: 15, rep: "Mert", date: "10 Ara", objection: "Komisyon / Maliyet", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -62, note: "Fiyat baskısına sert karşılık dönüşümü bozdu." },
-      { id: 16, rep: "Mert", date: "12 Ara", objection: "Ertesi Gün Ödeme", durationSec: 250, converted: true, emotion: "Güven Veren", emotionScore: 55, note: "Olumlu kapanış sorusu onay aldı." },
-      { id: 17, rep: "Mert", date: "14 Ara", objection: "Geçiş Güveni", durationSec: 185, converted: false, emotion: "Çekingen", emotionScore: -28, note: "Taahhüt istemekten kaçınması takibe düşürdü." },
-      { id: 18, rep: "Mert", date: "16 Ara", objection: "Komisyon / Maliyet", durationSec: 215, converted: false, emotion: "Savunmacı", emotionScore: -40, note: "Savunmacı ton itirazı büyüttü." },
-      { id: 19, rep: "Mert", date: "19 Ara", objection: "Mevcut Banka / POS", durationSec: 290, converted: true, emotion: "Meraklı", emotionScore: 48, note: "İhtiyaç soruları duyguyu yumuşattı." },
-      { id: 20, rep: "Mert", date: "21 Ara", objection: "Ertesi Gün Ödeme", durationSec: 170, converted: false, emotion: "Gergin", emotionScore: -45, note: "Süre baskısı kapanışı engelledi." },
+      // MERT (10 KOBİ POS görüşmesi)
+      {
+        id: 11, rep: "Mert", biz: "Manav", date: "03 Ara", objection: "Ertesi Gün Ödeme", durationSec: 280, converted: true, emotion: "Empatik", emotionScore: 65,
+        note: "Hal ödemesiyle ertesi gün ödeme uyumu satış getirdi.",
+        repQuote: "Halden mal çekerken elinizde nakit kalsın diye sabit oranla çalışıyor, ertesi gün ödemeyi doğrudan hesabınıza geçiyoruz.",
+        repAnalysis: "Manavın günlük hal nakdi ihtiyacını ertesi gün ödeme ve sabit oranla doğrudan eşleştirdiği için kapanış geldi."
+      },
+      {
+        id: 12, rep: "Mert", biz: "Elektrikçi", date: "04 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Gergin", emotionScore: -58,
+        note: "Sabit oran pazarlıkta esnafın malzeme maliyetiyle çakıştı.",
+        repQuote: "Bizde oran kişiye göre değişmiyor, sabit oran ve ertesi gün ödeme standardımız bu; uymuyorsa zorlamayalım.",
+        repAnalysis: "Modeli doğru aktardı ama elektrikçinin iş başına maliyet hesabını dinlemeden kapatması gerilimi artırdı."
+      },
+      { id: 13, rep: "Mert", biz: "Kuaför", date: "06 Ara", objection: "Geçiş Güveni", durationSec: 220, converted: false, emotion: "Dalgalı", emotionScore: -12, note: "Randevu arası geçiş planı netleşmediği için takipte kaldı." },
+      { id: 14, rep: "Mert", biz: "Büfe", date: "08 Ara", objection: "Mevcut Banka / POS", durationSec: 265, converted: true, emotion: "Sakin & Kararlı", emotionScore: 59, note: "Sabit oran ve 1 gün ödeme kıyaslaması endişeyi yatıştırdı." },
+      { id: 15, rep: "Mert", biz: "Tuhafiye", date: "10 Ara", objection: "Komisyon / Maliyet", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -62, note: "Fiyat baskısına sert karşılık dönüşümü bozdu." },
+      { id: 16, rep: "Mert", biz: "Şarküteri", date: "12 Ara", objection: "Ertesi Gün Ödeme", durationSec: 250, converted: true, emotion: "Güven Veren", emotionScore: 55, note: "Ertesi gün tahsilat sözü onay aldı." },
+      { id: 17, rep: "Mert", biz: "Veteriner Kliniği", date: "14 Ara", objection: "Geçiş Güveni", durationSec: 185, converted: false, emotion: "Çekingen", emotionScore: -28, note: "Klinik tahsilatında geçiş adımı netleşmedi." },
+      { id: 18, rep: "Mert", biz: "Hırdavat", date: "16 Ara", objection: "Komisyon / Maliyet", durationSec: 215, converted: false, emotion: "Savunmacı", emotionScore: -40, note: "Savunmacı ton itirazı büyüttü." },
+      { id: 19, rep: "Mert", biz: "Kafe", date: "19 Ara", objection: "Mevcut Banka / POS", durationSec: 290, converted: true, emotion: "Meraklı", emotionScore: 48, note: "Sabit oran ve ertesi gün ödeme soruları dönüşüme döndü." },
+      { id: 20, rep: "Mert", biz: "Kuruyemişçi", date: "21 Ara", objection: "Ertesi Gün Ödeme", durationSec: 170, converted: false, emotion: "Gergin", emotionScore: -45, note: "Süre baskısı kapanışı engelledi." },
 
-      // ZEYNEP (10 görüşme)
-      { id: 21, rep: "Zeynep", date: "02 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 84, note: "Adım adım güven inşası doğrudan satışa döndü." },
-      { id: 22, rep: "Zeynep", date: "05 Ara", objection: "Mevcut Banka / POS", durationSec: 240, converted: true, emotion: "Meraklı", emotionScore: 61, note: "Müşteriyi bölmeden dinlemesi onay getirdi." },
-      { id: 23, rep: "Zeynep", date: "06 Ara", objection: "Komisyon / Maliyet", durationSec: 275, converted: true, emotion: "Güven Veren", emotionScore: 76, note: "Şeffaf anlatım fiyat itirazını eritti." },
-      { id: 24, rep: "Zeynep", date: "08 Ara", objection: "Ertesi Gün Ödeme", durationSec: 290, converted: true, emotion: "Empatik", emotionScore: 79, note: "Sıcak ton müşteriyle uyum yakaladı." },
-      { id: 25, rep: "Zeynep", date: "10 Ara", objection: "Geçiş Güveni", durationSec: 205, converted: false, emotion: "Çekingen", emotionScore: -15, note: "Karar verici telefonda değildi; duygu nötr kaldı." },
-      { id: 26, rep: "Zeynep", date: "12 Ara", objection: "Mevcut Banka / POS", durationSec: 260, converted: true, emotion: "İkna Edici", emotionScore: 71, note: "Somut örnek güveni pekiştirdi." },
-      { id: 27, rep: "Zeynep", date: "15 Ara", objection: "Komisyon / Maliyet", durationSec: 235, converted: true, emotion: "Sakin & Kararlı", emotionScore: 67, note: "Paniklemeden verdiği yanıt kapanışı sağladı." },
-      { id: 28, rep: "Zeynep", date: "17 Ara", objection: "Ertesi Gün Ödeme", durationSec: 180, converted: false, emotion: "Dalgalı", emotionScore: 8, note: "İlgili başlasa da bütçe onayı gecikti." },
-      { id: 29, rep: "Zeynep", date: "19 Ara", objection: "Geçiş Güveni", durationSec: 300, converted: true, emotion: "Güven Veren", emotionScore: 82, note: "Yüksek güven tonu satışla sonuçlandı." },
-      { id: 30, rep: "Zeynep", date: "22 Ara", objection: "Mevcut Banka / POS", durationSec: 250, converted: true, emotion: "Empatik", emotionScore: 74, note: "İtirazı normalleştirmesi kapanışı getirdi." },
+      // ZEYNEP (10 KOBİ POS görüşmesi)
+      {
+        id: 21, rep: "Zeynep", biz: "Süpermarket", date: "02 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 84,
+        note: "Kasa akışı korunarak sabit oran ve ertesi gün ödeme anlatıldı.",
+        repQuote: "Market kasasında tek sabit oranla ilerleyip ödemeyi ertesi gün alırsınız; kurulumu da yoğun saat dışında yan kasada test ederek açarız.",
+        repAnalysis: "Kasa durma riskini sıfırlayan kurulum adımıyla sabit oran/ertesi gün avantajı birleşince onay geldi."
+      },
+      { id: 22, rep: "Zeynep", biz: "Eczane", date: "05 Ara", objection: "Mevcut Banka / POS", durationSec: 240, converted: true, emotion: "Meraklı", emotionScore: 61, note: "Eczaneyi bölmeden dinlemesi onay getirdi." },
+      { id: 23, rep: "Zeynep", biz: "Restoran", date: "06 Ara", objection: "Komisyon / Maliyet", durationSec: 275, converted: true, emotion: "Güven Veren", emotionScore: 76, note: "Sabit oran netliği adisyon maliyet itirazını eritti." },
+      { id: 24, rep: "Zeynep", biz: "Tekstil Atölyesi", date: "08 Ara", objection: "Ertesi Gün Ödeme", durationSec: 290, converted: true, emotion: "Empatik", emotionScore: 79, note: "Ertesi gün ödeme ile atölye nakit planı örtüştü." },
+      { id: 25, rep: "Zeynep", biz: "Mobilya", date: "10 Ara", objection: "Geçiş Güveni", durationSec: 205, converted: false, emotion: "Çekingen", emotionScore: -15, note: "Karar verici telefonda değildi; duygu nötr kaldı." },
+      { id: 26, rep: "Zeynep", biz: "Giyim Mağazası", date: "12 Ara", objection: "Mevcut Banka / POS", durationSec: 260, converted: true, emotion: "İkna Edici", emotionScore: 71, note: "Sabit oran avantajı sezon satışında güven verdi." },
+      { id: 27, rep: "Zeynep", biz: "Diş Kliniği", date: "15 Ara", objection: "Komisyon / Maliyet", durationSec: 235, converted: true, emotion: "Sakin & Kararlı", emotionScore: 67, note: "Net model anlatımı kapanışı sağladı." },
+      { id: 28, rep: "Zeynep", biz: "Ayakkabıcı", date: "17 Ara", objection: "Ertesi Gün Ödeme", durationSec: 180, converted: false, emotion: "Dalgalı", emotionScore: 8, note: "İlgili başlasa da onay tarihi netleşmedi." },
+      { id: 29, rep: "Zeynep", biz: "Lokanta", date: "19 Ara", objection: "Geçiş Güveni", durationSec: 300, converted: true, emotion: "Güven Veren", emotionScore: 82, note: "Yüksek güven tonu POS satışıyla sonuçlandı." },
+      { id: 30, rep: "Zeynep", biz: "Çiftlik Market", date: "22 Ara", objection: "Mevcut Banka / POS", durationSec: 250, converted: true, emotion: "Empatik", emotionScore: 74, note: "Ertesi gün ödeme ve sabit oran güveni pekiştirdi." },
 
-      // CAN (10 görüşme)
-      { id: 31, rep: "Can", date: "03 Ara", objection: "Komisyon / Maliyet", durationSec: 130, converted: false, emotion: "Sabırsız", emotionScore: -66, note: "Fiyat tepkisinde acele etmesi satışı kaçırdı." },
-      { id: 32, rep: "Can", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -24, note: "Zayıf kapanış çağrıyı takipte bıraktı." },
-      { id: 33, rep: "Can", date: "07 Ara", objection: "Mevcut Banka / POS", durationSec: 165, converted: false, emotion: "Savunmacı", emotionScore: -44, note: "Mevcut bankayı küçümsemesi tepki çekti." },
-      { id: 34, rep: "Can", date: "09 Ara", objection: "Geçiş Güveni", durationSec: 225, converted: true, emotion: "Meraklı", emotionScore: 44, note: "Sorularla ilerlediği nadir görüşmede satış geldi." },
-      { id: 35, rep: "Can", date: "11 Ara", objection: "Komisyon / Maliyet", durationSec: 150, converted: false, emotion: "Gergin", emotionScore: -59, note: "Gerilim yükselince müşteri görüşmeyi kısalttı." },
-      { id: 36, rep: "Can", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 195, converted: false, emotion: "Dalgalı", emotionScore: -16, note: "İlk dakikalardaki soğukluk kapanışa yansıdı." },
-      { id: 37, rep: "Can", date: "16 Ara", objection: "Mevcut Banka / POS", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -52, note: "Alternatif sunmadan kapatması sonucu düşürdü." },
-      { id: 38, rep: "Can", date: "18 Ara", objection: "Geçiş Güveni", durationSec: 240, converted: true, emotion: "Güven Veren", emotionScore: 53, note: "Duygu toparlanınca onay alındı." },
-      { id: 39, rep: "Can", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Savunmacı", emotionScore: -47, note: "İtirazı kişisel algılaması kapanışı engelledi." },
-      { id: 40, rep: "Can", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 155, converted: false, emotion: "Çekingen", emotionScore: -30, note: "Düşük duygu seviyesi takipte kaldı." }
+      // CAN (10 KOBİ POS görüşmesi)
+      {
+        id: 31, rep: "Can", biz: "Kebapçı", date: "03 Ara", objection: "Komisyon / Maliyet", durationSec: 130, converted: false, emotion: "Sabırsız", emotionScore: -66,
+        note: "Sabit oran ve ertesi gün ödeme avantajı kebapçıya bağlanamadı.",
+        repQuote: "Kebapçıda da sabit oran ve ertesi gün ödeme var; isterseniz yarın muhasebecinizle teyitleşip tekrar arayayım.",
+        repAnalysis: "Model doğru söylendi ama akşam cirosu ve et/malzeme ödemesiyle bağlanmadığı için kapanış ertelenmiş oldu."
+      },
+      { id: 32, rep: "Can", biz: "Bakkaliye", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -24, note: "Zayıf kapanış çağrıyı takipte bıraktı." },
+      { id: 33, rep: "Can", biz: "Berber", date: "07 Ara", objection: "Mevcut Banka / POS", durationSec: 165, converted: false, emotion: "Savunmacı", emotionScore: -44, note: "Mevcut bankayı küçümsemesi tepki çekti." },
+      { id: 34, rep: "Can", biz: "Oto Elektrik", date: "09 Ara", objection: "Geçiş Güveni", durationSec: 225, converted: true, emotion: "Meraklı", emotionScore: 44, note: "Sorularla ilerlediği görüşmede satış geldi." },
+      { id: 35, rep: "Can", biz: "Tostçu", date: "11 Ara", objection: "Komisyon / Maliyet", durationSec: 150, converted: false, emotion: "Gergin", emotionScore: -59, note: "Gerilim yükselince görüşme kısaldı." },
+      { id: 36, rep: "Can", biz: "Çilingir", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 195, converted: false, emotion: "Dalgalı", emotionScore: -16, note: "İlk dakikalardaki soğukluk kapanışa yansıdı." },
+      { id: 37, rep: "Can", biz: "Züccaciye", date: "16 Ara", objection: "Mevcut Banka / POS", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -52, note: "Alternatif sunmadan kapatması sonucu düşürdü." },
+      { id: 38, rep: "Can", biz: "Kafe", date: "18 Ara", objection: "Geçiş Güveni", durationSec: 240, converted: true, emotion: "Güven Veren", emotionScore: 53, note: "Duygu toparlanınca onay alındı." },
+      { id: 39, rep: "Can", biz: "Hediyelik Eşya", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Savunmacı", emotionScore: -47, note: "İtirazı kişisel algılaması kapanışı engelledi." },
+      { id: 40, rep: "Can", biz: "Tekel / Büfe", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 155, converted: false, emotion: "Çekingen", emotionScore: -30, note: "Düşük duygu seviyesi takipte kaldı." }
     ];
 
     let selectedRep = "Ayşe";
+    let selectedCallId = null;
 
     function emotionClass(score) {
       if (score >= 30) return "emo-pos";
@@ -256,12 +425,95 @@
       return "mix";
     }
 
+    function analysisClass(score) {
+      if (score >= 30) return "";
+      if (score <= -25) return "neg-analysis";
+      return "mix-analysis";
+    }
+
+    function buildRepDetails(call) {
+      if (call.repQuote && call.repAnalysis) {
+        return { quote: call.repQuote, analysis: call.repAnalysis };
+      }
+
+      const bizContext = {
+        "Fırın & Cafe": "sabah un ve maya ödemesinde",
+        "Kuru Temizleme": "yoğun teslim saatlerinde",
+        "Nalbur": "şantiye/usta tahsilatlarında",
+        "Optik Mağazası": "çerçeve ve cam siparişlerinde",
+        "Çiçekçi": "özel gün siparişlerinde",
+        "Oto Yedek Parça": "parça tedarikinde",
+        "Kırtasiye": "sezon stok alımında",
+        "Pastane": "günlük üretim maliyetinde",
+        "Kuaför": "randevu aralarında",
+        "Büfe": "günlük kasa devrinde",
+        "Tuhafiye": "top/aksesuar alımında",
+        "Şarküteri": "soğuk zincir tedarikinde",
+        "Veteriner Kliniği": "ilaç ve sarf alımında",
+        "Hırdavat": "toptancı ödemesinde",
+        "Kafe": "barista ve tedarik ödemesinde",
+        "Kuruyemişçi": "kavurma/hammadde alımında",
+        "Eczane": "ecza deposu dengesinde",
+        "Restoran": "mutfak tedarikinde",
+        "Tekstil Atölyesi": "kumaş ve fason ödemesinde",
+        "Mobilya": "atolye malzeme alımında",
+        "Giyim Mağazası": "sezon ürün girişinde",
+        "Diş Kliniği": "malzeme tedarikinde",
+        "Ayakkabıcı": "stok yenilemede",
+        "Lokanta": "günlük pazar alımında",
+        "Çiftlik Market": "üretici ödemesinde",
+        "Bakkaliye": "günlük koli girişinde",
+        "Berber": "işlem aralarında",
+        "Oto Elektrik": "parça temininde",
+        "Tostçu": "sabah/öğle yoğunluğunda",
+        "Çilingir": "saha çıkışı tahsilatında",
+        "Züccaciye": "koli/sezon alımında",
+        "Hediyelik Eşya": "kampanya stokunda",
+        "Tekel / Büfe": "günlük nakit akışında"
+      };
+
+      const ctx = bizContext[call.biz] || "günlük işletme akışında";
+      const isPos = call.emotionScore >= 30;
+      const isNeg = call.emotionScore <= -25;
+
+      const byObjection = {
+        "Komisyon / Maliyet": {
+          pos: `${call.biz} tarafında sabit oranla çalışıyoruz; ${ctx} sürpriz kesinti olmaz ve ödeme ertesi gün yatar.`,
+          neg: `${call.biz} için sabit oran kuralımız net; ${ctx} maliyet farkını birlikte hesaplayıp yarın teyitleşelim.`,
+          mix: `${call.biz} için sabit oran ve ertesi gün ödeme hesabını mevcut ekstrenizle karşılaştıralım.`
+        },
+        "Mevcut Banka / POS": {
+          pos: `${call.biz} mevcut bankasını kapatmadan sabit oranlı POS'umuzu ekleyebilir; ${ctx} ertesi gün ödeme rahatlığı sağlar.`,
+          neg: `${call.biz} mevcut düzenini koruyabilir; sabit oran ve ertesi gün ödeme özetini bırakıp uygun saatte arayalım.`,
+          mix: `${call.biz} kasasında sabit oranlı POS'un ${ctx} nasıl çalışacağını kısa bir teyitle netleştirelim.`
+        },
+        "Ertesi Gün Ödeme": {
+          pos: `${call.biz} için ödemeler bir gün sonra hesabınızda; ${ctx} nakit sıkışıklığı yaşamazsınız.`,
+          neg: `${call.biz} için ertesi gün ödeme takvimi net; ${ctx} giriş saatini kontrol edip dönüş yapalım.`,
+          mix: `${call.biz} tarafında ertesi gün yatış saatini ${ctx} birlikte kontrol edelim.`
+        },
+        "Geçiş Güveni": {
+          pos: `${call.biz} için geçişi ${ctx} aksatmadan kuruyoruz; sabit oran ve ertesi gün ödeme ilk günden aktif.`,
+          neg: `${call.biz} için geçiş adımlarını netleştirelim, ${ctx} karar verici müsait olduğunda teyit alalım.`,
+          mix: `${call.biz} kurulumunu ${ctx} kasa sırasını bozmadan planlayıp onayınızı alalım.`
+        }
+      };
+
+      const bucket = byObjection[call.objection] || byObjection["Komisyon / Maliyet"];
+      const quote = isPos ? bucket.pos : isNeg ? bucket.neg : bucket.mix;
+      const analysis = isPos
+        ? `${call.note} Sabit oran ve ertesi gün ödemeyi ${call.biz} akışına bağladığı için kapanış güçlendi.`
+        : isNeg
+          ? `${call.note} Sabit oran ve ertesi gün bilgisi aktarılsa da ${call.biz} için net kapanış adımı kurulamadığı için takipte kaldı.`
+          : `${call.note} ${call.biz} tarafında duygu dengeli; taahhüt cümlesi netleşince kapanışa dönebilir.`;
+
+      return { quote, analysis };
+    }
+
     function renderObjectionSummary() {
       const grouped = {};
       SAMPLE_DATA.forEach(r => {
-        if (!grouped[r.objection]) {
-          grouped[r.objection] = { count: 0, conv: 0, sumScore: 0 };
-        }
+        if (!grouped[r.objection]) grouped[r.objection] = { count: 0, conv: 0, sumScore: 0 };
         grouped[r.objection].count += 1;
         if (r.converted) grouped[r.objection].conv += 1;
         grouped[r.objection].sumScore += r.emotionScore;
@@ -288,21 +540,17 @@
     }
 
     function buildImpactNarrative(rep, calls) {
-      const avg = calls.reduce((s, c) => s + c.emotionScore, 0) / calls.length;
-      const convCalls = calls.filter(c => c.converted);
-      const nonConvCalls = calls.filter(c => !c.converted);
-      const avgConv = convCalls.length ? convCalls.reduce((s, c) => s + c.emotionScore, 0) / convCalls.length : null;
-      const avgNonConv = nonConvCalls.length ? nonConvCalls.reduce((s, c) => s + c.emotionScore, 0) / nonConvCalls.length : null;
-
-      const tone = avg >= 30 ? "güven üreten" : avg <= -25 ? "gerilim/savunma ağırlıklı" : "dalgalı";
-      let diffText = "";
-      if (avgConv !== null && avgNonConv !== null) {
-        const diff = Math.round(avgConv - avgNonConv);
-        diffText = diff >= 0
-          ? `Satışa dönen çağrılarda duygu skoru takibe kalanlara göre +${diff} puan daha yüksek; duygu kapanışı doğrudan desteklemiş.`
-          : `Satış olan çağrılarda duygu farkı ${diff} puan geride; kapanış tekniği ayrıca incelenmeli.`;
-      }
-      return `${rep} 10 görüşmede ${tone} bir duygu çizgisinde (${Math.round(avg)}/100). ${diffText}`;
+      const convCount = calls.filter(c => c.converted).length;
+      const avg = Math.round(calls.reduce((s, c) => s + c.emotionScore, 0) / calls.length);
+      const tone = avg >= 30 ? "güvenli iletişim" : avg <= -25 ? "gerilimli iletişim" : "dalgalı iletişim";
+      const focus = convCount >= 7
+        ? "güçlü kapanış"
+        : convCount >= 5
+          ? "dengeli performans"
+          : convCount >= 3
+            ? "kapanış koçluğu gerekir"
+            : "itiraz karşılaması öncelikli";
+      return `${rep}: ${calls.length} görüşmede ${convCount} POS satışı (${tone}, ${focus}).`;
     }
 
     function renderChips() {
@@ -330,7 +578,7 @@
       panel.className = `profile-box ${boxClass(avgEmo)}`;
       panel.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong style="font-size:1.05rem;">${selectedRep} — 10 Görüşme Özeti</strong>
+          <strong style="font-size:1.05rem;">${selectedRep} — 10 KOBİ Görüşmesi</strong>
           <span class="emotion-pill ${emotionClass(avgEmo)}">Ort. Duygu: ${avgEmo > 0 ? "+" : ""}${avgEmo}</span>
         </div>
         <p class="impact-line">${buildImpactNarrative(selectedRep, calls)}</p>
@@ -339,19 +587,103 @@
           <div class="mini"><div class="k">Dönüşüm</div><div class="v">${convRate}%</div></div>
           <div class="mini"><div class="k">Ort. Süre</div><div class="v">${avgDur} sn</div></div>
         </div>
-        ${calls.map((c, idx) => `
-          <div class="call-card">
-            <div class="call-top">
-              <div><strong>#${idx + 1} · ${c.date}</strong> · <span class="tag">${c.objection}</span></div>
-              <span class="emotion-pill ${emotionClass(c.emotionScore)}">${c.emotion} (${c.emotionScore > 0 ? "+" : ""}${c.emotionScore})</span>
+        ${calls.map((c, idx) => {
+          const isSelected = c.id === selectedCallId;
+          return `
+            <div class="call-card ${isSelected ? "selected" : ""}" data-id="${c.id}" role="button" tabindex="0">
+              <div class="call-top">
+                <div><strong>#${idx + 1} · ${c.biz}</strong> · <span class="tag">${c.objection}</span></div>
+                <div class="row-right">
+                  ${isSelected ? '<span class="selected-badge">Seçili</span>' : ''}
+                  <span class="emotion-pill ${emotionClass(c.emotionScore)}">${c.emotion} (${c.emotionScore > 0 ? "+" : ""}${c.emotionScore})</span>
+                </div>
+              </div>
+              <div class="impact-line">${c.note}</div>
+              <div class="sub" style="margin:6px 0 0;">
+                ${c.date} · <span class="${c.converted ? "ok" : "warn"}">${c.converted ? "POS Satıldı" : "Takip"}</span> · ${c.durationSec} sn
+              </div>
             </div>
-            <div class="impact-line">${c.note}</div>
-            <div class="sub" style="margin:6px 0 0;">
-              Etki: <span class="${c.converted ? "ok" : "warn"}">${c.converted ? "Satış Kapandı" : "Takip"}</span> · ${c.durationSec} sn
+          `;
+        }).join("")}
+      `;
+
+      panel.querySelectorAll(".call-card").forEach(card => {
+        const handleSelect = () => {
+          const id = Number(card.dataset.id);
+          const call = SAMPLE_DATA.find(item => item.id === id);
+          if (!call) return;
+          selectedCallId = id;
+          renderPersonPanel();
+          renderList();
+          openCallModal(call);
+        };
+        card.addEventListener("click", handleSelect);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleSelect();
+          }
+        });
+      });
+    }
+
+    function openCallModal(call) {
+      const d = buildRepDetails(call);
+
+      document.getElementById("modalTitle").textContent = `${call.rep} — ${call.biz}`;
+      document.getElementById("modalSub").textContent = `${call.objection} · ${call.date}`;
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="rep-quote-box">
+          <div class="rep-quote-label">Satışçının Cümlesi</div>
+          <div class="rep-quote-text">"${d.quote}"</div>
+        </div>
+        <div class="rep-analysis-box ${analysisClass(call.emotionScore)}">
+          ${d.analysis}
+        </div>
+      `;
+
+      const statusEl = document.getElementById("modalStatus");
+      statusEl.className = call.converted ? "ok" : "warn";
+      statusEl.textContent = call.converted ? "Sonuç: POS Satıldı" : "Sonuç: Takip";
+
+      document.getElementById("callModal").classList.add("open");
+    }
+
+    function closeCallModal() {
+      document.getElementById("callModal").classList.remove("open");
+    }
+
+    function renderList() {
+      document.getElementById("list").innerHTML = SAMPLE_DATA.map(r => {
+        const isSelected = r.id === selectedCallId;
+        return `
+          <div class="row-item ${isSelected ? "selected" : ""}" data-id="${r.id}">
+            <div>
+              <div><strong>${r.rep}</strong> · ${r.biz} · <span class="tag">${r.objection}</span></div>
+              <div class="sub" style="margin:2px 0 0;">${r.date} · ${r.emotion} (${r.emotionScore > 0 ? "+" : ""}${r.emotionScore})</div>
+            </div>
+            <div class="row-right">
+              ${isSelected ? '<span class="selected-badge">Seçili</span>' : ''}
+              <span class="${r.converted ? "ok" : "warn"}">${r.converted ? "POS Satış" : "Takip"}</span>
             </div>
           </div>
-        `).join("")}
-      `;
+        `;
+      }).join("");
+
+      document.querySelectorAll(".row-item").forEach(row => {
+        row.addEventListener("click", () => {
+          const id = Number(row.dataset.id);
+          const call = SAMPLE_DATA.find(item => item.id === id);
+          if (!call) return;
+          selectedCallId = id;
+          selectedRep = call.rep;
+          renderChips();
+          renderPersonPanel();
+          renderList();
+          openCallModal(call);
+        });
+      });
     }
 
     function render() {
@@ -363,25 +695,17 @@
       renderObjectionSummary();
       renderChips();
       renderPersonPanel();
-
-      document.getElementById("list").innerHTML = SAMPLE_DATA.map(r => `
-        <div class="row-item" data-rep="${r.rep}">
-          <div>
-            <div><strong>${r.rep}</strong> · <span class="tag">${r.objection}</span></div>
-            <div class="sub" style="margin:2px 0 0;">${r.date} · ${r.emotion} (${r.emotionScore > 0 ? "+" : ""}${r.emotionScore})</div>
-          </div>
-          <span class="${r.converted ? "ok" : "warn"}">${r.converted ? "Satış" : "Takip"}</span>
-        </div>
-      `).join("");
-
-      document.querySelectorAll(".row-item").forEach(row => {
-        row.addEventListener("click", () => {
-          selectedRep = row.dataset.rep;
-          render();
-          document.getElementById("personPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      });
+      renderList();
     }
+
+    document.getElementById("closeModal").addEventListener("click", closeCallModal);
+    document.getElementById("closeModalBottom").addEventListener("click", closeCallModal);
+    document.getElementById("callModal").addEventListener("click", (e) => {
+      if (e.target.id === "callModal") closeCallModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCallModal();
+    });
 
     render();
 
