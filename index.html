@@ -340,18 +340,33 @@
       },
       {
         id: 2, rep: "Ayşe", biz: "Eczane", date: "04 Ara", objection: "Mevcut Banka / POS", durationSec: 190, converted: false, emotion: "Savunmacı", emotionScore: -35,
-        note: "Eczanenin banka alışkanlığına sabit oran/ertesi gün avantajı tam bağlanamadı.",
-        repQuote: "Eczanede sabit oranımız ve ertesi gün ödememiz var ama bugün karar vermezseniz cihaz sırası bir sonraki haftaya kalabilir.",
-        repAnalysis: "Sabit oran ve ertesi gün bilgisi doğruydu; ancak eczacının SGK/kurum düzenine oturtulmadan tarih baskısı yapılması direnç yarattı."
+        note: "Eczacı mevcut bankasının komisyonunu daha düşük gördüğü için kıyas kilitlendi.",
+        repQuote: "Mevcut bankanızın komisyonu belki tek kalemde daha az görünebilir ama bizde sabit oran ve ertesi gün yatış tek pakette.",
+        repAnalysis: "Müşterinin 'bankamın komisyonu daha az' itirazını savunmayla karşıladı; toplam maliyeti netleştirmeden kapanışa zorladığı için takipte kaldı."
       },
       { id: 3, rep: "Ayşe", biz: "Fırın & Cafe", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 270, converted: true, emotion: "Empatik", emotionScore: 64, note: "Sabah un ve maya ödemesiyle ertesi gün yatışı eşleşti." },
       { id: 4, rep: "Ayşe", biz: "Kuru Temizleme", date: "07 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true, emotion: "Sakin & Kararlı", emotionScore: 78, note: "Paralel kurulum ve sabit oran güvencesi tereddüdü sildi." },
-      { id: 5, rep: "Ayşe", biz: "Nalbur", date: "09 Ara", objection: "Komisyon / Maliyet", durationSec: 155, converted: false, emotion: "Gergin", emotionScore: -48, note: "Sabit oran kuralı açıklanırken pazarlık tonu sertleşti." },
+      {
+        id: 5, rep: "Ayşe", biz: "Nalbur", date: "09 Ara", objection: "Komisyon / Maliyet", durationSec: 155, converted: false, emotion: "Gergin", emotionScore: -48,
+        note: "Esnaf 'komisyonunuz çok yüksek' deyince savunmaya geçildi.",
+        repQuote: "Komisyonumuz yüksek geliyorsa başka cihazlara bakabilirsiniz, sabit oranın altında çalışmıyoruz.",
+        repAnalysis: "Fiyat tepkisinde temsilci gerilip kapıyı kapattı; yüksek komisyon algısını kırmak yerine kestirip attığı için satış kaçtı."
+      },
       { id: 6, rep: "Ayşe", biz: "Optik Mağazası", date: "11 Ara", objection: "Mevcut Banka / POS", durationSec: 230, converted: true, emotion: "Meraklı", emotionScore: 52, note: "Çerçeve/cam tahsilatında sabit oran ve 1 gün valör ilgi çekti." },
-      { id: 7, rep: "Ayşe", biz: "Çiçekçi", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -18, note: "Özel gün yoğunluğunda ertesi gün ödeme netliği zayıf kaldı." },
+      {
+        id: 7, rep: "Ayşe", biz: "Çiçekçi", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -18,
+        note: "Nakit çekim maliyeti endişesi yeterince açılmadı.",
+        repQuote: "Nakit çekimdeki komisyon yüksek gelmiş olabilir ama kartlı ciroda ertesi gün ödeme avantajı dengeliyor.",
+        repAnalysis: "Esnafın nakit çekimdeki komisyon tepkisini 'dengeler' diyerek geçiştirdi; somut fark gösterilmediği için kararsızlık sürdü."
+      },
       { id: 8, rep: "Ayşe", biz: "Oto Yedek Parça", date: "15 Ara", objection: "Geçiş Güveni", durationSec: 295, converted: true, emotion: "İkna Edici", emotionScore: 70, note: "Sanayi esnafı referansı ve sabit oran güven verdi." },
       { id: 9, rep: "Ayşe", biz: "Kırtasiye", date: "18 Ara", objection: "Komisyon / Maliyet", durationSec: 260, converted: true, emotion: "Güven Veren", emotionScore: 68, note: "Okul dönemi cirosunda sabit oran avantajı onaylandı." },
-      { id: 10, rep: "Ayşe", biz: "Pastane", date: "20 Ara", objection: "Mevcut Banka / POS", durationSec: 145, converted: false, emotion: "Sabırsız", emotionScore: -54, note: "Söz kesilmesi görüşmeyi erken bitirdi." },
+      {
+        id: 10, rep: "Ayşe", biz: "Pastane", date: "20 Ara", objection: "Mevcut Banka / POS", durationSec: 145, converted: false, emotion: "Sabırsız", emotionScore: -54,
+        note: "Banka kampanyası gerekçesiyle görüşme erken koptu.",
+        repQuote: "Bankanızın özel oranı varsa ona güvenebilirsiniz, bizde tek sabit oran var ve değişmiyor.",
+        repAnalysis: "Müşterinin sadakatini küçümseten bir ton oluştu; alternatif konumlandırma kurulamadığı için kapanış gelmedi."
+      },
 
       // MERT (10 KOBİ POS görüşmesi)
       {
@@ -366,14 +381,39 @@
         repQuote: "Bizde oran kişiye göre değişmiyor, sabit oran ve ertesi gün ödeme standardımız bu; uymuyorsa zorlamayalım.",
         repAnalysis: "Modeli doğru aktardı ama elektrikçinin iş başına maliyet hesabını dinlemeden kapatması gerilimi artırdı."
       },
-      { id: 13, rep: "Mert", biz: "Kuaför", date: "06 Ara", objection: "Geçiş Güveni", durationSec: 220, converted: false, emotion: "Dalgalı", emotionScore: -12, note: "Randevu arası geçiş planı netleşmediği için takipte kaldı." },
+      {
+        id: 13, rep: "Mert", biz: "Kuaför", date: "06 Ara", objection: "Geçiş Güveni", durationSec: 220, converted: false, emotion: "Dalgalı", emotionScore: -12,
+        note: "Cihaz/aidat ve geçiş riski netleşmediği için takipte kaldı.",
+        repQuote: "Mevcut bankanız komisyonda daha ucuzsa orada kalın, cihaz kurulumuna şimdi girmeyelim.",
+        repAnalysis: "İtiraz anında erken geri çekilme yaşandı; müşteri kararsızken teklifi masadan kaldırmak süreci kilitledi."
+      },
       { id: 14, rep: "Mert", biz: "Büfe", date: "08 Ara", objection: "Mevcut Banka / POS", durationSec: 265, converted: true, emotion: "Sakin & Kararlı", emotionScore: 59, note: "Sabit oran ve 1 gün ödeme kıyaslaması endişeyi yatıştırdı." },
-      { id: 15, rep: "Mert", biz: "Tuhafiye", date: "10 Ara", objection: "Komisyon / Maliyet", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -62, note: "Fiyat baskısına sert karşılık dönüşümü bozdu." },
+      {
+        id: 15, rep: "Mert", biz: "Tuhafiye", date: "10 Ara", objection: "Komisyon / Maliyet", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -62,
+        note: "Nakit çekim komisyonu itirazına sert karşılık verildi.",
+        repQuote: "Nakit çekimdeki komisyon yüksek diye tüm POS'u eleştirmeyin, piyasadaki tablo bu.",
+        repAnalysis: "Esnafın haklı maliyet kaygısı savunmacı bir çıkışla karşılandı; temsilci gerilimi yükselttiği için görüşme dağıldı."
+      },
       { id: 16, rep: "Mert", biz: "Şarküteri", date: "12 Ara", objection: "Ertesi Gün Ödeme", durationSec: 250, converted: true, emotion: "Güven Veren", emotionScore: 55, note: "Ertesi gün tahsilat sözü onay aldı." },
-      { id: 17, rep: "Mert", biz: "Veteriner Kliniği", date: "14 Ara", objection: "Geçiş Güveni", durationSec: 185, converted: false, emotion: "Çekingen", emotionScore: -28, note: "Klinik tahsilatında geçiş adımı netleşmedi." },
-      { id: 18, rep: "Mert", biz: "Hırdavat", date: "16 Ara", objection: "Komisyon / Maliyet", durationSec: 215, converted: false, emotion: "Savunmacı", emotionScore: -40, note: "Savunmacı ton itirazı büyüttü." },
+      {
+        id: 17, rep: "Mert", biz: "Veteriner Kliniği", date: "14 Ara", objection: "Geçiş Güveni", durationSec: 185, converted: false, emotion: "Çekingen", emotionScore: -28,
+        note: "Banka komisyon kıyasında netlik sağlanamadı.",
+        repQuote: "Bankanızın oranı daha düşükse haklısınızdır, biz o seviyeye inemiyoruz.",
+        repAnalysis: "Kendi değer önerisini savunamadan geri adım attı; klinik tarafında güven oluşmadığı için kapanış gelmedi."
+      },
+      {
+        id: 18, rep: "Mert", biz: "Hırdavat", date: "16 Ara", objection: "Komisyon / Maliyet", durationSec: 215, converted: false, emotion: "Savunmacı", emotionScore: -40,
+        note: "Komisyon yüksekliği tartışması kilitlendi.",
+        repQuote: "Her esnaf aynı orana takılıyor ama bizim sabit oran yapımız bu şekilde.",
+        repAnalysis: "İtirazı genelleştirip savunmaya geçtiği için hırdavatçı kendini anlaşılmamış hissetti."
+      },
       { id: 19, rep: "Mert", biz: "Kafe", date: "19 Ara", objection: "Mevcut Banka / POS", durationSec: 290, converted: true, emotion: "Meraklı", emotionScore: 48, note: "Sabit oran ve ertesi gün ödeme soruları dönüşüme döndü." },
-      { id: 20, rep: "Mert", biz: "Kuruyemişçi", date: "21 Ara", objection: "Ertesi Gün Ödeme", durationSec: 170, converted: false, emotion: "Gergin", emotionScore: -45, note: "Süre baskısı kapanışı engelledi." },
+      {
+        id: 20, rep: "Mert", biz: "Kuruyemişçi", date: "21 Ara", objection: "Ertesi Gün Ödeme", durationSec: 170, converted: false, emotion: "Gergin", emotionScore: -45,
+        note: "Ertesi gün ödeme ve komisyon farkı kapanışta tıkandı.",
+        repQuote: "Ertesi gün ödeme istiyorsanız bu komisyonu kabul etmeniz gerekiyor, başka yolu yok.",
+        repAnalysis: "Koşulu sert bir ültimatom gibi kurması esnafın direncini artırdı ve satışı kilitledi."
+      },
 
       // ZEYNEP (10 KOBİ POS görüşmesi)
       {
@@ -385,29 +425,74 @@
       { id: 22, rep: "Zeynep", biz: "Eczane", date: "05 Ara", objection: "Mevcut Banka / POS", durationSec: 240, converted: true, emotion: "Meraklı", emotionScore: 61, note: "Eczaneyi bölmeden dinlemesi onay getirdi." },
       { id: 23, rep: "Zeynep", biz: "Restoran", date: "06 Ara", objection: "Komisyon / Maliyet", durationSec: 275, converted: true, emotion: "Güven Veren", emotionScore: 76, note: "Sabit oran netliği adisyon maliyet itirazını eritti." },
       { id: 24, rep: "Zeynep", biz: "Tekstil Atölyesi", date: "08 Ara", objection: "Ertesi Gün Ödeme", durationSec: 290, converted: true, emotion: "Empatik", emotionScore: 79, note: "Ertesi gün ödeme ile atölye nakit planı örtüştü." },
-      { id: 25, rep: "Zeynep", biz: "Mobilya", date: "10 Ara", objection: "Geçiş Güveni", durationSec: 205, converted: false, emotion: "Çekingen", emotionScore: -15, note: "Karar verici telefonda değildi; duygu nötr kaldı." },
+      {
+        id: 25, rep: "Zeynep", biz: "Mobilya", date: "10 Ara", objection: "Geçiş Güveni", durationSec: 205, converted: false, emotion: "Çekingen", emotionScore: -15,
+        note: "Mevcut bankanın komisyon avantajı karşısında kapanış zayıf kaldı.",
+        repQuote: "Bankanızın oranı şu an daha az görünse de taksit ve valör tarafında fark çıkabiliyor, ama siz bilirsiniz.",
+        repAnalysis: "Doğru noktaya değindi ancak 'siz bilirsiniz' kapanışı güveni tamamlamadan görüşmeyi bitirdi."
+      },
       { id: 26, rep: "Zeynep", biz: "Giyim Mağazası", date: "12 Ara", objection: "Mevcut Banka / POS", durationSec: 260, converted: true, emotion: "İkna Edici", emotionScore: 71, note: "Sabit oran avantajı sezon satışında güven verdi." },
       { id: 27, rep: "Zeynep", biz: "Diş Kliniği", date: "15 Ara", objection: "Komisyon / Maliyet", durationSec: 235, converted: true, emotion: "Sakin & Kararlı", emotionScore: 67, note: "Net model anlatımı kapanışı sağladı." },
-      { id: 28, rep: "Zeynep", biz: "Ayakkabıcı", date: "17 Ara", objection: "Ertesi Gün Ödeme", durationSec: 180, converted: false, emotion: "Dalgalı", emotionScore: 8, note: "İlgili başlasa da onay tarihi netleşmedi." },
+      {
+        id: 28, rep: "Zeynep", biz: "Ayakkabıcı", date: "17 Ara", objection: "Ertesi Gün Ödeme", durationSec: 180, converted: false, emotion: "Dalgalı", emotionScore: 8,
+        note: "Nakit çekim maliyeti sorusu yanıtlanırken tereddüt kaldı.",
+        repQuote: "Nakit çekimdeki komisyon yüksek gelmiş olabilir, biz daha çok kartlı satışın ertesi gün akışına odaklanıyoruz.",
+        repAnalysis: "Ton dengeliydi ama ayakkabıcının nakit çekim kaygısına net bir çerçeve çizilemediği için satış ertelenmiş kaldı."
+      },
       { id: 29, rep: "Zeynep", biz: "Lokanta", date: "19 Ara", objection: "Geçiş Güveni", durationSec: 300, converted: true, emotion: "Güven Veren", emotionScore: 82, note: "Yüksek güven tonu POS satışıyla sonuçlandı." },
       { id: 30, rep: "Zeynep", biz: "Çiftlik Market", date: "22 Ara", objection: "Mevcut Banka / POS", durationSec: 250, converted: true, emotion: "Empatik", emotionScore: 74, note: "Ertesi gün ödeme ve sabit oran güveni pekiştirdi." },
 
       // CAN (10 KOBİ POS görüşmesi)
       {
         id: 31, rep: "Can", biz: "Kebapçı", date: "03 Ara", objection: "Komisyon / Maliyet", durationSec: 130, converted: false, emotion: "Sabırsız", emotionScore: -66,
-        note: "Sabit oran ve ertesi gün ödeme avantajı kebapçıya bağlanamadı.",
-        repQuote: "Kebapçıda da sabit oran ve ertesi gün ödeme var; isterseniz yarın muhasebecinizle teyitleşip tekrar arayayım.",
-        repAnalysis: "Model doğru söylendi ama akşam cirosu ve et/malzeme ödemesiyle bağlanmadığı için kapanış ertelenmiş oldu."
+        note: "Komisyon yüksekliği tepkisinde savunmacı kapanış yapıldı.",
+        repQuote: "Komisyonumuz yüksek diyorsunuz ama mevcut bankanızın gizli kesintilerini de hesaba katmak lazım.",
+        repAnalysis: "Karşı tarafı suçlayan bir kıyas kuruldu; esnaf savunmaya geçtiği için sabit oran avantajı duyulmadı."
       },
-      { id: 32, rep: "Can", biz: "Bakkaliye", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -24, note: "Zayıf kapanış çağrıyı takipte bıraktı." },
-      { id: 33, rep: "Can", biz: "Berber", date: "07 Ara", objection: "Mevcut Banka / POS", durationSec: 165, converted: false, emotion: "Savunmacı", emotionScore: -44, note: "Mevcut bankayı küçümsemesi tepki çekti." },
+      {
+        id: 32, rep: "Can", biz: "Bakkaliye", date: "05 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false, emotion: "Çekingen", emotionScore: -24,
+        note: "Nakit çekim komisyonu tartışması kapanışı kilitledi.",
+        repQuote: "Nakit çekimdeki komisyon yüksek, evet; o yüzden o işlemi bankadan yapıp POS'u kapatmayalım.",
+        repAnalysis: "Müşterinin itirazını onaylayıp kendi ürününden vazgeçen bir cümleyle satış noktası kaybedildi."
+      },
+      {
+        id: 33, rep: "Can", biz: "Berber", date: "07 Ara", objection: "Mevcut Banka / POS", durationSec: 165, converted: false, emotion: "Savunmacı", emotionScore: -44,
+        note: "Mevcut bankanın daha düşük oranı karşısında gerilim doğdu.",
+        repQuote: "Bankanızın komisyonu daha az olabilir ama bizim sistemimiz o şartlara inmiyor.",
+        repAnalysis: "Kıyas anında savunmaya çekildi; esnafın neden bankasında kaldığını anlamadan kapanışa gidildi."
+      },
       { id: 34, rep: "Can", biz: "Oto Elektrik", date: "09 Ara", objection: "Geçiş Güveni", durationSec: 225, converted: true, emotion: "Meraklı", emotionScore: 44, note: "Sorularla ilerlediği görüşmede satış geldi." },
-      { id: 35, rep: "Can", biz: "Tostçu", date: "11 Ara", objection: "Komisyon / Maliyet", durationSec: 150, converted: false, emotion: "Gergin", emotionScore: -59, note: "Gerilim yükselince görüşme kısaldı." },
-      { id: 36, rep: "Can", biz: "Çilingir", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 195, converted: false, emotion: "Dalgalı", emotionScore: -16, note: "İlk dakikalardaki soğukluk kapanışa yansıdı." },
-      { id: 37, rep: "Can", biz: "Züccaciye", date: "16 Ara", objection: "Mevcut Banka / POS", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -52, note: "Alternatif sunmadan kapatması sonucu düşürdü." },
+      {
+        id: 35, rep: "Can", biz: "Tostçu", date: "11 Ara", objection: "Komisyon / Maliyet", durationSec: 150, converted: false, emotion: "Gergin", emotionScore: -59,
+        note: "Yüksek komisyon itirazı ters tepki yarattı.",
+        repQuote: "Bu oranla çalışmak istemiyorsanız zaten anlaşamayız, vaktinizi almayayım.",
+        repAnalysis: "Temsilcinin gerilimi doğrudan 'anlaşamayız' kapanışına dönüştü; hem ilişki hem satış fırsatı koptu."
+      },
+      {
+        id: 36, rep: "Can", biz: "Çilingir", date: "13 Ara", objection: "Ertesi Gün Ödeme", durationSec: 195, converted: false, emotion: "Dalgalı", emotionScore: -16,
+        note: "Nakit çekim komisyonu ve valör farkı netleşmedi.",
+        repQuote: "Nakit çekim komisyonu yüksek kalıyor, o kısım size uymuyorsa bu POS işine girmeyelim.",
+        repAnalysis: "İtirazı çözmek yerine süreci kendi eliyle bitirdi; koçlukta alternatif çerçeve kurulması gerekiyor."
+      },
+      {
+        id: 37, rep: "Can", biz: "Züccaciye", date: "16 Ara", objection: "Mevcut Banka / POS", durationSec: 140, converted: false, emotion: "Sabırsız", emotionScore: -52,
+        note: "Mevcut bankanın oranı gerekçesiyle görüşme kesildi.",
+        repQuote: "Bankanız daha ucuz veriyorsa oradan devam edin, bizde indirim yok.",
+        repAnalysis: "Savunmacı ve sert kapanış esnafı tamamen uzaklaştırdı; sabit oran/ertesi gün değeri anlatılamadı."
+      },
       { id: 38, rep: "Can", biz: "Kafe", date: "18 Ara", objection: "Geçiş Güveni", durationSec: 240, converted: true, emotion: "Güven Veren", emotionScore: 53, note: "Duygu toparlanınca onay alındı." },
-      { id: 39, rep: "Can", biz: "Hediyelik Eşya", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Savunmacı", emotionScore: -47, note: "İtirazı kişisel algılaması kapanışı engelledi." },
-      { id: 40, rep: "Can", biz: "Tekel / Büfe", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 155, converted: false, emotion: "Çekingen", emotionScore: -30, note: "Düşük duygu seviyesi takipte kaldı." }
+      {
+        id: 39, rep: "Can", biz: "Hediyelik Eşya", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false, emotion: "Savunmacı", emotionScore: -47,
+        note: "Komisyon tepkisi kişisel algılandı.",
+        repQuote: "Oranları ben belirlemiyorum, yüksek buluyorsanız bankanızla devam edebilirsiniz.",
+        repAnalysis: "Sorumluluğu kurumdan uzaklaştırıp savunmaya geçti; esnafta güven oluşmadığı için satış gelmedi."
+      },
+      {
+        id: 40, rep: "Can", biz: "Tekel / Büfe", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 155, converted: false, emotion: "Çekingen", emotionScore: -30,
+        note: "Nakit çekim komisyonu baskısı kapanışı engelledi.",
+        repQuote: "Nakit çekimdeki komisyon yüksek göründüğü için bu model tekel cirosuna ağır gelebilir.",
+        repAnalysis: "İtirazı doğrularken çözümü kapatıcı kurdu; ciro dengesini açmadan görüşme sonlandı."
+      }
     ];
 
     let selectedRep = "Ayşe";
@@ -436,66 +521,29 @@
         return { quote: call.repQuote, analysis: call.repAnalysis };
       }
 
-      const bizContext = {
-        "Fırın & Cafe": "sabah un ve maya ödemesinde",
-        "Kuru Temizleme": "yoğun teslim saatlerinde",
-        "Nalbur": "şantiye/usta tahsilatlarında",
-        "Optik Mağazası": "çerçeve ve cam siparişlerinde",
-        "Çiçekçi": "özel gün siparişlerinde",
-        "Oto Yedek Parça": "parça tedarikinde",
-        "Kırtasiye": "sezon stok alımında",
-        "Pastane": "günlük üretim maliyetinde",
-        "Kuaför": "randevu aralarında",
-        "Büfe": "günlük kasa devrinde",
-        "Tuhafiye": "top/aksesuar alımında",
-        "Şarküteri": "soğuk zincir tedarikinde",
-        "Veteriner Kliniği": "ilaç ve sarf alımında",
-        "Hırdavat": "toptancı ödemesinde",
-        "Kafe": "barista ve tedarik ödemesinde",
-        "Kuruyemişçi": "kavurma/hammadde alımında",
-        "Eczane": "ecza deposu dengesinde",
-        "Restoran": "mutfak tedarikinde",
-        "Tekstil Atölyesi": "kumaş ve fason ödemesinde",
-        "Mobilya": "atolye malzeme alımında",
-        "Giyim Mağazası": "sezon ürün girişinde",
-        "Diş Kliniği": "malzeme tedarikinde",
-        "Ayakkabıcı": "stok yenilemede",
-        "Lokanta": "günlük pazar alımında",
-        "Çiftlik Market": "üretici ödemesinde",
-        "Bakkaliye": "günlük koli girişinde",
-        "Berber": "işlem aralarında",
-        "Oto Elektrik": "parça temininde",
-        "Tostçu": "sabah/öğle yoğunluğunda",
-        "Çilingir": "saha çıkışı tahsilatında",
-        "Züccaciye": "koli/sezon alımında",
-        "Hediyelik Eşya": "kampanya stokunda",
-        "Tekel / Büfe": "günlük nakit akışında"
-      };
-
-      const ctx = bizContext[call.biz] || "günlük işletme akışında";
       const isPos = call.emotionScore >= 30;
       const isNeg = call.emotionScore <= -25;
 
       const byObjection = {
         "Komisyon / Maliyet": {
-          pos: `${call.biz} tarafında sabit oranla çalışıyoruz; ${ctx} sürpriz kesinti olmaz ve ödeme ertesi gün yatar.`,
-          neg: `${call.biz} için sabit oran kuralımız net; ${ctx} maliyet farkını birlikte hesaplayıp yarın teyitleşelim.`,
-          mix: `${call.biz} için sabit oran ve ertesi gün ödeme hesabını mevcut ekstrenizle karşılaştıralım.`
+          pos: `${call.biz} tarafında sabit oranla çalışıyoruz; sürpriz kesinti olmaz ve ödeme ertesi gün yatar.`,
+          neg: `${call.biz} için komisyon yüksek geliyorsa zorlamayalım, mevcut düzeninizde kalabilirsiniz.`,
+          mix: `${call.biz} için sabit oran ve nakit çekim farkını birlikte netleştirelim.`
         },
         "Mevcut Banka / POS": {
-          pos: `${call.biz} mevcut bankasını kapatmadan sabit oranlı POS'umuzu ekleyebilir; ${ctx} ertesi gün ödeme rahatlığı sağlar.`,
-          neg: `${call.biz} mevcut düzenini koruyabilir; sabit oran ve ertesi gün ödeme özetini bırakıp uygun saatte arayalım.`,
-          mix: `${call.biz} kasasında sabit oranlı POS'un ${ctx} nasıl çalışacağını kısa bir teyitle netleştirelim.`
+          pos: `${call.biz} mevcut bankasını kapatmadan sabit oranlı POS'umuzu ekleyebilir; ertesi gün ödeme rahatlığı sağlar.`,
+          neg: `Mevcut bankanızın komisyonu daha az olabilir, biz o seviyeye inemiyoruz.`,
+          mix: `${call.biz} kasasında mevcut banka ile sabit oranlı POS'un farkını netleştirelim.`
         },
         "Ertesi Gün Ödeme": {
-          pos: `${call.biz} için ödemeler bir gün sonra hesabınızda; ${ctx} nakit sıkışıklığı yaşamazsınız.`,
-          neg: `${call.biz} için ertesi gün ödeme takvimi net; ${ctx} giriş saatini kontrol edip dönüş yapalım.`,
-          mix: `${call.biz} tarafında ertesi gün yatış saatini ${ctx} birlikte kontrol edelim.`
+          pos: `${call.biz} için ödemeler bir gün sonra hesabınızda; nakit sıkışıklığı yaşamazsınız.`,
+          neg: `Nakit çekimdeki komisyon yüksek kalıyor, bu şartlar uymuyorsa girmeyelim.`,
+          mix: `${call.biz} tarafında ertesi gün yatış ile çekim maliyetini birlikte değerlendirelim.`
         },
         "Geçiş Güveni": {
-          pos: `${call.biz} için geçişi ${ctx} aksatmadan kuruyoruz; sabit oran ve ertesi gün ödeme ilk günden aktif.`,
-          neg: `${call.biz} için geçiş adımlarını netleştirelim, ${ctx} karar verici müsait olduğunda teyit alalım.`,
-          mix: `${call.biz} kurulumunu ${ctx} kasa sırasını bozmadan planlayıp onayınızı alalım.`
+          pos: `${call.biz} için geçişi aksatmadan kuruyoruz; sabit oran ve ertesi gün ödeme ilk günden aktif.`,
+          neg: `Kurulum riski çekinceniz varsa şimdilik mevcut POS'unuzla devam edebilirsiniz.`,
+          mix: `${call.biz} kurulumunu kasa sırasını bozmadan planlayıp netleştirelim.`
         }
       };
 
@@ -504,8 +552,8 @@
       const analysis = isPos
         ? `${call.note} Sabit oran ve ertesi gün ödemeyi ${call.biz} akışına bağladığı için kapanış güçlendi.`
         : isNeg
-          ? `${call.note} Sabit oran ve ertesi gün bilgisi aktarılsa da ${call.biz} için net kapanış adımı kurulamadığı için takipte kaldı.`
-          : `${call.note} ${call.biz} tarafında duygu dengeli; taahhüt cümlesi netleşince kapanışa dönebilir.`;
+          ? `${call.note} İtiraz anında savunma/geri çekilme oluştuğu için satış kapanmadı.`
+          : `${call.note} ${call.biz} tarafında itiraz tam çözülmediği için karar netleşmedi.`;
 
       return { quote, analysis };
     }
