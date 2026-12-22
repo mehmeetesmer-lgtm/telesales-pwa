@@ -13,11 +13,13 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-2: #162033;
       --muted: #94a3b8;
       --text: #f8fafc;
       --accent: #3b82f6;
       --ok: #22c55e;
       --warn: #f59e0b;
+      --bad: #ef4444;
       --border: #334155;
     }
     * { box-sizing: border-box; }
@@ -26,10 +28,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 28px);
+      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px);
     }
     h1 { font-size: 1.35rem; margin: 0 0 4px; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
     .kpis {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -41,27 +43,81 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
+      margin-bottom: 14px;
     }
     .kpi-label { font-size: 0.78rem; color: var(--muted); }
-    .kpi-val { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
-    .controls {
+    .kpi-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .chips {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-top: 8px;
     }
-    select, button {
-      background: var(--card);
-      color: var(--text);
+    .chip {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
-    button.primary {
+    .chip.active {
       background: var(--accent);
       border-color: var(--accent);
       font-weight: 600;
+    }
+    .profile-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 10px;
+    }
+    .profile-box.pos { border-left-color: var(--ok); }
+    .profile-box.neg { border-left-color: var(--bad); }
+    .profile-box.mix { border-left-color: var(--warn); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mini {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .mini .k { font-size: 0.72rem; color: var(--muted); }
+    .mini .v { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+    .call-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .call-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .emotion-pill {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .emo-pos { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .emo-neg { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .emo-mix { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .impact-line {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.4;
     }
     .row-item {
       display: flex;
@@ -70,11 +126,12 @@
       gap: 10px;
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
+      cursor: pointer;
     }
     .row-item:last-child { border-bottom: none; }
     .tag {
-      font-size: 0.75rem;
-      padding: 3px 8px;
+      font-size: 0.74rem;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #0f172a;
       color: var(--muted);
@@ -82,14 +139,24 @@
     }
     .ok { color: var(--ok); font-weight: 600; }
     .warn { color: var(--warn); font-weight: 600; }
-    .bar-wrap { margin-top: 8px; }
-    .bar-row { margin-bottom: 10px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
-    .bar-track { height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); }
+    .bad { color: var(--bad); font-weight: 600; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
     textarea {
       width: 100%;
-      min-height: 110px;
+      min-height: 120px;
       margin-top: 10px;
       background: #0f172a;
       color: var(--text);
@@ -97,144 +164,231 @@
       border-radius: 12px;
       padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    details { margin-top: 14px; }
-    summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <h1>Telesales & İtiraz Analizi</h1>
-  <p class="sub">Örnek veri seti • Çevrimdışı PWA uyumlu</p>
+  <h1>Telesales & Duygu Etkisi</h1>
+  <p class="sub">Kişiye tıklayın; tüm görüşmelerini ve duygunun sonuca etkisini görün</p>
 
   <div class="kpis">
-    <div class="card"><div class="kpi-label">Toplam Çağrı</div><div class="kpi-val" id="kpiCalls">-</div></div>
-    <div class="card"><div class="kpi-label">Dönüşüm Oranı</div><div class="kpi-val" id="kpiConv">-</div></div>
-    <div class="card"><div class="kpi-label">Ort. Görüşme (sn)</div><div class="kpi-val" id="kpiDur">-</div></div>
-    <div class="card"><div class="kpi-label">En Sık İtiraz</div><div class="kpi-val" id="kpiObj">-</div></div>
-  </div>
-
-  <div class="controls">
-    <select id="repFilter">
-      <option value="ALL">Tüm Temsilciler</option>
-    </select>
-    <select id="objFilter">
-      <option value="ALL">Tüm İtirazlar</option>
-    </select>
-    <button class="primary" id="resetBtn" type="button">Sıfırla</button>
-  </div>
-
-  <div class="card" style="margin-bottom: 14px;">
-    <div class="kpi-label">İtiraz Dağılımı</div>
-    <div class="bar-wrap" id="bars"></div>
+    <div class="card" style="margin-bottom:0;"><div class="kpi-label">Toplam Çağrı</div><div class="kpi-val" id="kpiCalls">-</div></div>
+    <div class="card" style="margin-bottom:0;"><div class="kpi-label">Dönüşüm Oranı</div><div class="kpi-val" id="kpiConv">-</div></div>
   </div>
 
   <div class="card">
-    <div class="kpi-label">Kayıtlar</div>
+    <div class="kpi-label">Kişi Seç (Tıkla)</div>
+    <div class="chips" id="repChips"></div>
+    <div id="personPanel" class="profile-box mix">
+      <div class="sub" style="margin:0;">Bir kişiye tıklayın.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kpi-label">Tüm Görüşmeler (Satıra Tıklayınca Kişi Açılır)</div>
     <div id="list"></div>
   </div>
 
   <details class="card">
     <summary>Örnek JSON Verisini Düzenle / Yapıştır</summary>
     <textarea id="jsonInput"></textarea>
-    <div class="controls" style="margin-top: 8px; margin-bottom: 0;">
+    <div style="margin-top:8px;">
       <button class="primary" id="applyJson" type="button">Veriyi Uygula</button>
     </div>
   </details>
 
   <script>
     const SAMPLE_DATA = [
-      { rep: "Ayşe", objection: "Komisyon / Maliyet", durationSec: 240, converted: true },
-      { rep: "Ayşe", objection: "Mevcut Banka / POS", durationSec: 195, converted: false },
-      { rep: "Mert", objection: "Ertesi Gün Ödeme", durationSec: 280, converted: true },
-      { rep: "Mert", objection: "Komisyon / Maliyet", durationSec: 160, converted: false },
-      { rep: "Zeynep", objection: "Geçiş Güveni", durationSec: 310, converted: true },
-      { rep: "Zeynep", objection: "Mevcut Banka / POS", durationSec: 210, converted: true },
-      { rep: "Can", objection: "Komisyon / Maliyet", durationSec: 130, converted: false },
-      { rep: "Can", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false }
+      {
+        id: 1, rep: "Ayşe", date: "18 Ara", objection: "Komisyon / Maliyet", durationSec: 240, converted: true,
+        emotion: "Güven Veren", emotionScore: 72,
+        note: "Müşteri oran sorarken ses tonu sakinleşti; net karşılaştırma satışa döndü."
+      },
+      {
+        id: 2, rep: "Ayşe", date: "19 Ara", objection: "Mevcut Banka / POS", durationSec: 195, converted: false,
+        emotion: "Savunmacı", emotionScore: -38,
+        note: "Banka değişikliği gündeme gelince aceleci kapanış yapıldı, müşteri geri çekildi."
+      },
+      {
+        id: 3, rep: "Mert", date: "18 Ara", objection: "Ertesi Gün Ödeme", durationSec: 280, converted: true,
+        emotion: "Empatik", emotionScore: 64,
+        note: "Nakit akışı kaygısı onaylanınca itiraz yumuşadı ve onay alındı."
+      },
+      {
+        id: 4, rep: "Mert", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 160, converted: false,
+        emotion: "Gergin", emotionScore: -55,
+        note: "İndirim talebinde gerilim yükseldi; görüşme erken kesildi."
+      },
+      {
+        id: 5, rep: "Zeynep", date: "19 Ara", objection: "Geçiş Güveni", durationSec: 310, converted: true,
+        emotion: "Sakin & Kararlı", emotionScore: 81,
+        note: "Operasyonel riskleri adım adım açması güven yarattı, satış kapandı."
+      },
+      {
+        id: 6, rep: "Zeynep", date: "21 Ara", objection: "Mevcut Banka / POS", durationSec: 210, converted: true,
+        emotion: "Meraklı", emotionScore: 46,
+        note: "Müşterinin mevcut düzenini yargılamadan dinlemesi dönüşümü getirdi."
+      },
+      {
+        id: 7, rep: "Can", date: "20 Ara", objection: "Komisyon / Maliyet", durationSec: 130, converted: false,
+        emotion: "Sabırsız", emotionScore: -66,
+        note: "Fiyat baskısı altında savunmaya geçti; görüşme takip aşamasında kaldı."
+      },
+      {
+        id: 8, rep: "Can", date: "22 Ara", objection: "Ertesi Gün Ödeme", durationSec: 175, converted: false,
+        emotion: "Çekingen", emotionScore: -24,
+        note: "Taahhüt vermekten kaçındı; duygu düşük kaldığı için kapanış gelmedi."
+      }
     ];
 
     let records = [...SAMPLE_DATA];
+    let selectedRep = records[0]?.rep || null;
 
-    const repFilter = document.getElementById("repFilter");
-    const objFilter = document.getElementById("objFilter");
-    const jsonInput = document.getElementById("jsonInput");
+    function emotionClass(score) {
+      if (score >= 30) return "emo-pos";
+      if (score <= -25) return "emo-neg";
+      return "emo-mix";
+    }
 
-    function syncFilters() {
+    function boxClass(avgScore) {
+      if (avgScore >= 30) return "pos";
+      if (avgScore <= -25) return "neg";
+      return "mix";
+    }
+
+    function buildImpactNarrative(rep, calls) {
+      const avg = calls.reduce((s, c) => s + Number(c.emotionScore || 0), 0) / calls.length;
+      const convCalls = calls.filter(c => c.converted);
+      const nonConvCalls = calls.filter(c => !c.converted);
+      const avgConv = convCalls.length
+        ? convCalls.reduce((s, c) => s + Number(c.emotionScore || 0), 0) / convCalls.length
+        : null;
+      const avgNonConv = nonConvCalls.length
+        ? nonConvCalls.reduce((s, c) => s + Number(c.emotionScore || 0), 0) / nonConvCalls.length
+        : null;
+
+      let deltaText = "Duygu farkı ölçmek için iki farklı sonuçlu çağrı gerekiyor.";
+      if (avgConv !== null && avgNonConv !== null) {
+        const diff = Math.round(avgConv - avgNonConv);
+        deltaText = diff >= 0
+          ? `Satışa dönen çağrılarda duygu skoru takibe kalanlara göre +${diff} puan daha yüksek.`
+          : `Duygu skoru yüksek olsa da kapanışta ${Math.abs(diff)} puanlık ters sapma var; kapanış tekniği kontrol edilmeli.`;
+      } else if (convCalls.length === calls.length) {
+        deltaText = "Tüm görüşmelerde pozitif duygu ivmesi kapanışı desteklemiş.";
+      } else {
+        deltaText = "Düşük veya gergin duygu tonu kapanışı baskılamış; takip araması duygu onarımıyla başlamalı.";
+      }
+
+      const tone = avg >= 30 ? "yapıcı ve güven üreten" : avg <= -25 ? "gerilim/savunma ağırlıklı" : "dalgalı";
+      return `${rep} genel olarak ${tone} bir duygu çizgisinde (${Math.round(avg)}/100). ${deltaText}`;
+    }
+
+    function renderChips() {
       const reps = [...new Set(records.map(r => r.rep))];
-      const objs = [...new Set(records.map(r => r.objection))];
-      repFilter.innerHTML = '<option value="ALL">Tüm Temsilciler</option>' +
-        reps.map(r => `<option value="${r}">${r}</option>`).join("");
-      objFilter.innerHTML = '<option value="ALL">Tüm İtirazlar</option>' +
-        objs.map(o => `<option value="${o}">${o}</option>`).join("");
-      jsonInput.value = JSON.stringify(records, null, 2);
+      if (!reps.includes(selectedRep)) selectedRep = reps[0] || null;
+      document.getElementById("repChips").innerHTML = reps.map(rep => `
+        <button type="button" class="chip ${rep === selectedRep ? "active" : ""}" data-rep="${rep}">
+          ${rep}
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedRep = btn.dataset.rep;
+          render();
+        });
+      });
+    }
+
+    function renderPersonPanel() {
+      const panel = document.getElementById("personPanel");
+      if (!selectedRep) {
+        panel.innerHTML = '<div class="sub">Kayıt bulunamadı.</div>';
+        return;
+      }
+
+      const calls = records.filter(r => r.rep === selectedRep);
+      const convCount = calls.filter(r => r.converted).length;
+      const convRate = calls.length ? Math.round((convCount / calls.length) * 100) : 0;
+      const avgEmo = calls.length
+        ? Math.round(calls.reduce((s, r) => s + Number(r.emotionScore || 0), 0) / calls.length)
+        : 0;
+      const avgDur = calls.length
+        ? Math.round(calls.reduce((s, r) => s + Number(r.durationSec || 0), 0) / calls.length)
+        : 0;
+
+      panel.className = `profile-box ${boxClass(avgEmo)}`;
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:1.05rem;">${selectedRep} — Görüşme Özeti</strong>
+          <span class="emotion-pill ${emotionClass(avgEmo)}">Ort. Duygu: ${avgEmo > 0 ? "+" : ""}${avgEmo}</span>
+        </div>
+        <p class="impact-line">${buildImpactNarrative(selectedRep, calls)}</p>
+        <div class="meta-grid">
+          <div class="mini"><div class="k">Çağrı</div><div class="v">${calls.length}</div></div>
+          <div class="mini"><div class="k">Dönüşüm</div><div class="v">${convRate}%</div></div>
+          <div class="mini"><div class="k">Ort. Süre</div><div class="v">${avgDur} sn</div></div>
+        </div>
+        ${calls.map(c => `
+          <div class="call-card">
+            <div class="call-top">
+              <div><strong>${c.date}</strong> · <span class="tag">${c.objection}</span></div>
+              <span class="emotion-pill ${emotionClass(c.emotionScore)}">${c.emotion} (${c.emotionScore > 0 ? "+" : ""}${c.emotionScore})</span>
+            </div>
+            <div class="impact-line">${c.note || "Duygu etkisi notu eklenmemiş."}</div>
+            <div class="sub" style="margin:6px 0 0;">
+              Sonuç: <span class="${c.converted ? "ok" : "warn"}">${c.converted ? "Satış Kapandı" : "Takip"}</span> · ${c.durationSec} sn
+            </div>
+          </div>
+        `).join("")}
+      `;
     }
 
     function render() {
-      const filtered = records.filter(r =>
-        (repFilter.value === "ALL" || r.rep === repFilter.value) &&
-        (objFilter.value === "ALL" || r.objection === objFilter.value)
-      );
-
-      const total = filtered.length;
-      const convCount = filtered.filter(r => r.converted).length;
-      const convRate = total ? ((convCount / total) * 100).toFixed(0) + "%" : "0%";
-      const avgDur = total
-        ? Math.round(filtered.reduce((s, r) => s + Number(r.durationSec || 0), 0) / total)
-        : 0;
-
-      const counts = {};
-      filtered.forEach(r => { counts[r.objection] = (counts[r.objection] || 0) + 1; });
-      const sortedObjs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-
+      const total = records.length;
+      const conv = records.filter(r => r.converted).length;
       document.getElementById("kpiCalls").textContent = total;
-      document.getElementById("kpiConv").textContent = convRate;
-      document.getElementById("kpiDur").textContent = avgDur;
-      document.getElementById("kpiObj").textContent = sortedObjs[0]?.[0] || "-";
+      document.getElementById("kpiConv").textContent = total ? `${Math.round((conv / total) * 100)}%` : "0%";
 
-      const maxCount = sortedObjs[0]?.[1] || 1;
-      document.getElementById("bars").innerHTML = sortedObjs.length
-        ? sortedObjs.map(([name, cnt]) => `
-            <div class="bar-row">
-              <div class="bar-head"><span>${name}</span><span>${cnt}</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxCount) * 100}%"></div></div>
-            </div>
-          `).join("")
-        : '<div class="sub">Kayıt yok</div>';
+      renderChips();
+      renderPersonPanel();
 
-      document.getElementById("list").innerHTML = filtered.length
-        ? filtered.map(r => `
-            <div class="row-item">
-              <div>
-                <div><strong>${r.rep}</strong> · <span class="tag">${r.objection}</span></div>
-                <div class="sub" style="margin:2px 0 0;">Süre: ${r.durationSec} sn</div>
-              </div>
-              <span class="${r.converted ? "ok" : "warn"}">${r.converted ? "Satış" : "Takip"}</span>
-            </div>
-          `).join("")
-        : '<div class="sub">Filtreye uygun kayıt bulunamadı.</div>';
+      document.getElementById("list").innerHTML = records.map(r => `
+        <div class="row-item" data-rep="${r.rep}">
+          <div>
+            <div><strong>${r.rep}</strong> · <span class="tag">${r.objection}</span></div>
+            <div class="sub" style="margin:2px 0 0;">${r.date} · Duygu: ${r.emotion} (${r.emotionScore > 0 ? "+" : ""}${r.emotionScore})</div>
+          </div>
+          <span class="${r.converted ? "ok" : "warn"}">${r.converted ? "Satış" : "Takip"}</span>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".row-item").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedRep = row.dataset.rep;
+          render();
+          document.getElementById("personPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
     }
 
-    repFilter.addEventListener("change", render);
-    objFilter.addEventListener("change", render);
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      repFilter.value = "ALL";
-      objFilter.value = "ALL";
-      render();
-    });
+    const jsonInput = document.getElementById("jsonInput");
+    jsonInput.value = JSON.stringify(records, null, 2);
+
     document.getElementById("applyJson").addEventListener("click", () => {
       try {
         const parsed = JSON.parse(jsonInput.value);
         if (!Array.isArray(parsed)) throw new Error("Dizi olmalı");
         records = parsed;
-        syncFilters();
+        selectedRep = records[0]?.rep || null;
         render();
       } catch {
         alert("Geçerli bir JSON dizisi girin.");
       }
     });
 
-    syncFilters();
     render();
 
     if ("serviceWorker" in navigator) {
